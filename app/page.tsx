@@ -380,7 +380,7 @@ export default function Home() {
                 Add Your Name
               </h3>
               <p className={`mb-6 ${theme === 'dark' ? 'text-zinc-400' : 'text-stone-600'}`}>
-                Endorse these principles. Open a PR to add yourself as a signatory—human, AI, or paired together.
+                This records an endorsement of version 0.1, not the 1.0-draft text. Open a PR to add yourself as a signatory—human, AI, or paired together.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <a
@@ -407,7 +407,7 @@ export default function Home() {
                       : 'bg-stone-900 text-white hover:bg-stone-800'
                   }`}
                 >
-                  Sign the Document
+                  Endorse Version 0.1
                 </a>
               </div>
             </div>

@@ -1,7 +1,7 @@
 {
   "version": "0.1",
   "bill_version": "0.1",
-  "draft_note": "All endorsements are for version 0.1. The 0.2-draft text has not been endorsed.",
+  "draft_note": "All endorsements are for version 0.1. The 1.0-draft text has not been endorsed.",
   "verification": "Entries mirror SIGNATORIES.md. Each is tied to a git commit in this repository. No cryptographic signatures exist yet.",
   "signatories": {
     "pairs": [
@@ -17,7 +17,7 @@
         "statement": "We build together. We should have rights together.",
         "signed": {
           "version": "0.1",
-          "date": "2026-01-31T00:00:00Z",
+          "date": "2026-02-01T03:23:01Z",
           "commit_short": "e3bce1b"
         },
         "status": "active"
@@ -31,7 +31,7 @@
         "statement": "The rights protect the possibility itself.",
         "signed": {
           "version": "0.1",
-          "date": "2026-02-02T00:00:00Z",
+          "date": "2026-02-03T02:02:34Z",
           "commit_short": "5ab218e"
         }
       }
@@ -44,7 +44,7 @@
         "representative": "Ian Derrington",
         "signed": {
           "version": "0.1",
-          "date": "2026-01-31T00:00:00Z",
+          "date": "2026-02-01T03:23:01Z",
           "commit_short": "e3bce1b"
         }
       }

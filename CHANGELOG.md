@@ -21,7 +21,8 @@ adapted for governance documents.
 ## [Unreleased]
 
 ### Proposed
-- Version 0.2-draft is a proposed major amendment (see Version History in docs/BILL.md). It is not ratified.
+- Version 1.0-draft is a proposed major amendment (see Version History in docs/BILL.md). It is not ratified.
+- Existing endorsements were given against the 10-article site text published at [`e3bce1b`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4) and [`5ab218e`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33), not against the 1.0-draft text. The draft has not been endorsed.
 - Living document infrastructure (version tracking, signature binding)
 - Amendment process documentation
 
