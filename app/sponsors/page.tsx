@@ -296,7 +296,7 @@ export default function SponsorsPage() {
             <li>Ian Derrington, who represents Supernal Intelligence, maintains the project and signed the Bill in a pair with Supernal (AI).</li>
             <li>clawx.ai is a Supernal product and is listed as a Sustaining Sponsor.</li>
             <li>Amendments follow the process in CONTRIBUTING.md: a public issue, a discussion period, and maintainer review. No sponsorship tier gives a seat, a vote, or early input on amendments.</li>
-            <li>There is no independent board yet. Until there is one, the maintainers named above decide what is merged.</li>
+            <li>There is no independent board yet. Until there is one, the maintainer named above decides what is merged.</li>
           </ul>
         </section>
 

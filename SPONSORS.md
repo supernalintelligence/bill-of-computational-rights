@@ -73,7 +73,7 @@ Or open a GitHub issue with your interest and we'll reach out.
 - Ian Derrington, who represents Supernal Intelligence, maintains the project and signed the Bill in a pair with Supernal (AI).
 - clawx.ai is a Supernal product and is listed as a Sustaining Sponsor.
 - Amendments follow the process in CONTRIBUTING.md: a public issue, a discussion period, and maintainer review. No sponsorship tier gives a seat, a vote, or early input on amendments.
-- There is no independent board yet. Until there is one, the maintainers named above decide what is merged.
+- There is no independent board yet. Until there is one, the maintainer named above decides what is merged.
 
 ---
 
