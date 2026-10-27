@@ -1,7 +1,7 @@
 ---
 task: none
 branch: worktree-add-supernal-local-gitignore
-reviewed_patch_id: 464097c76f242134ec3da5c5bdeb9826fc662281
+reviewed_patch_id: b7b515498618fa4c5a46f4c5b5e66117a57a7fa7
 reviewer_model: none
 reviewer_agent_id: ""
 reviewer_output_sha256: ""
