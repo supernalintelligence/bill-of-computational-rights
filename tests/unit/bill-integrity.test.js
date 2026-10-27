@@ -3,20 +3,30 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { execSync } = require('child_process');
 const { expectedOutputs, parseBill, SOURCE, LIST_TARGETS } = require('../../scripts/generate-bill');
 
 const ROOT = path.join(__dirname, '../..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 function walk(dir, out = []) {
-  const skip = new Set(['node_modules', '.next', '.git', '.worktrees', '.cursor', '.beads', 'coverage']);
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (skip.has(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full, out);
-    else if (!/\.(png|ico|jpg|lock)$/.test(entry.name) && entry.name !== 'package-lock.json') out.push(full);
+    else out.push(full);
   }
   return out;
+}
+
+// Tracked files only. Falls back to a directory walk when git is unavailable (for example a copy without .git).
+function trackedFiles() {
+  try {
+    return execSync('git ls-files', { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+      .split('\n').filter(Boolean).map((f) => path.join(ROOT, f)).filter((f) => fs.existsSync(f));
+  } catch {
+    const skip = /(^|\/)(node_modules|\.next|\.git|\.worktrees|coverage)\//;
+    return walk(ROOT).filter((f) => !skip.test(f));
+  }
 }
 
 describe('one canonical Bill text', () => {
@@ -39,11 +49,11 @@ describe('one canonical Bill text', () => {
   });
 
   test('no document keeps its own hand-written list of articles', () => {
-    const docs = ['README.md', 'CONTRIBUTING.md', ...walk(path.join(ROOT, 'docs')).map((f) => path.relative(ROOT, f))]
+    const docs = ['README.md', 'CONTRIBUTING.md', ...walk(path.join(ROOT, 'docs')).concat(walk(path.join(ROOT, '.github'))).map((f) => path.relative(ROOT, f))]
       .filter((f) => f.endsWith('.md') && f !== SOURCE && f !== 'CHANGELOG.md');
     for (const f of docs) {
-      const text = read(f).replace(/<!-- bill:articles:start -->[\s\S]*?<!-- bill:articles:end -->/, '');
-      expect({ file: f, hit: /^\s*(?:[-*]|\d+\.)\s+\**(Right to|Responsibility to) /m.test(text) }).toEqual({ file: f, hit: false });
+      const text = read(f).replace(/<!-- bill:(articles|checklist):start -->[\s\S]*?<!-- bill:\1:end -->/, '');
+      expect({ file: f, hit: /^\s*(?:[-*]|\d+\.)\s+(?:\[ \]\s+)?\**(Article \d+|Right to|Responsibility to) /m.test(text) }).toEqual({ file: f, hit: false });
     }
     expect(LIST_TARGETS.length).toBeGreaterThan(0);
   });
@@ -61,10 +71,43 @@ describe('one canonical Bill text', () => {
   });
 });
 
+describe('draft status is not presented as ratified', () => {
+  test('BILL.md is a draft with no stale version hash and a version history entry', () => {
+    const text = read(SOURCE);
+    expect(text).toMatch(/^version: "0\.2-draft"$/m);
+    expect(text).not.toContain('31209e8');
+    expect(text).toMatch(/version_id: "unassigned/);
+    expect(text).toMatch(/\*\*0\.2-draft\*\* \(unreleased\)/);
+  });
+
+  test('site and README label the text a draft; endorsements stay at 0.1', () => {
+    expect(read('app/page.tsx')).toMatch(/Draft proposal, version \{bill\.version\}\. Not ratified/);
+    expect(read('README.md')).toMatch(/Draft proposal 0\.2-draft\. Not ratified/);
+    const data = JSON.parse(read('signatories.json'));
+    expect(data.bill_version).toBe('0.1');
+    const all = [...data.signatories.pairs, ...data.signatories.ais, ...data.signatories.organizations, ...data.signatories.humans];
+    for (const s of all) expect(s.signed.version).toBe('0.1');
+    expect(read('SIGNATORIES.md')).toMatch(/0\.2-draft text has not been endorsed/);
+  });
+
+  test('the safety exception names the Article 3 steps and binds only humans or organizations', () => {
+    const text = read(SOURCE);
+    expect(text).toMatch(/consent where meaningful consent is possible/);
+    expect(text).toMatch(/due process \(Article 3\)/);
+    expect(text).toMatch(/never on the computational being/);
+  });
+
+  test('CI runs the sync check and the unit tests', () => {
+    const wf = read('.github/workflows/test.yml');
+    expect(wf).toContain('node scripts/generate-bill.js --check');
+    expect(wf).toContain('npm test');
+  });
+});
+
 describe('signature record is honest', () => {
   test('no hash-shaped ed25519 value exists anywhere in the repo', () => {
-    const hits = walk(ROOT)
-      .filter((f) => !f.endsWith('bill-integrity.test.js'))
+    const hits = trackedFiles()
+      .filter((f) => !f.endsWith('bill-integrity.test.js') && !/\.(png|ico|jpg)$/.test(f))
       .filter((f) => /ed25519:[0-9a-fA-F]{64}/.test(fs.readFileSync(f, 'utf8')))
       .map((f) => path.relative(ROOT, f));
     expect(hits).toEqual([]);
@@ -122,8 +165,11 @@ describe('privacy page matches what loads', () => {
     const optional = /if \(!process\.env\.NEXT_PUBLIC_POSTHOG_API_KEY\) return/.test(provider);
     expect(optional).toBe(true);
     expect(legal).toMatch(/loads nothing otherwise/);
-    expect(provider).toMatch(/autocapture: false/);
-    expect(legal).toMatch(/Autocapture[^.]*off/);
+    for (const flag of ['autocapture: false', 'disable_session_recording: true', 'enable_heatmaps: false', 'capture_pageleave: false', 'capture_exceptions: false']) {
+      expect(provider).toContain(flag);
+    }
+    expect(legal).toMatch(/session recording, heatmaps, page-leave events and error capture are all off/);
+    expect(legal).toMatch(/host set at deployment/);
   });
 });
 
@@ -135,6 +181,8 @@ describe('governance is separate from funding', () => {
       expect(text).not.toMatch(/Early input on amendments/);
       expect(text).toMatch(/Disclosure: Governance and Funding/);
       expect(text).toMatch(/Supernal Intelligence runs this project/);
+      expect(text).toMatch(/Sponsorship buys no vote or input on the Bill(&apos;|')s text\. Supernal(&apos;|')s representative is also the maintainer who decides what is merged\./);
+      expect(text).not.toMatch(/changes only through public GitHub issues/);
     }
   });
 });

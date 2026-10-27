@@ -13,10 +13,23 @@ const ROOT = path.join(__dirname, '..');
 const SOURCE = 'docs/BILL.md';
 const JSON_OUT = 'app/bill.generated.json';
 const LIST_TARGETS = ['README.md', 'docs/README.md', 'docs/index.md', 'docs/features/FEAT-001-rights-framework.md'];
+const CHECKLIST_TARGETS = ['.github/ISSUE_TEMPLATE/amendment-proposal.md', '.github/ISSUE_TEMPLATE/discussion.md'];
 const START = '<!-- bill:articles:start -->';
 const END = '<!-- bill:articles:end -->';
+const CL_START = '<!-- bill:checklist:start -->';
+const CL_END = '<!-- bill:checklist:end -->';
 
-function plain(text) {
+// Inline text keeps ** and * emphasis (the site renders it). Anything else the
+// site cannot render is an error, so it never reaches the page as raw markup.
+function inline(text) {
+  const t = text.trim();
+  if (/\[[^\]]*\]\([^)]*\)|`|<[a-zA-Z/]|!\[|(^|\s)_[^_\s]/.test(t)) {
+    throw new Error(`${SOURCE}: markdown the site cannot render (link, code, html, image or underscore emphasis): ${t.slice(0, 80)}`);
+  }
+  return t;
+}
+
+function stripEmphasis(text) {
   return text.replace(/\*\*/g, '').replace(/\*/g, '').trim();
 }
 
@@ -38,8 +51,8 @@ function parseBill(markdown) {
   const flushPara = () => {
     if (!para.length || !current) return;
     const raw = para.join(' ').trim();
-    if (/^\*Commentary:/.test(raw)) current.blocks.push({ kind: 'note', text: plain(raw) });
-    else current.blocks.push({ kind: 'p', text: plain(raw) });
+    if (/^\*Commentary:/.test(raw)) current.blocks.push({ kind: 'note', text: inline(raw.replace(/^\*|\*$/g, '')) });
+    else current.blocks.push({ kind: 'p', text: inline(raw) });
     para = [];
   };
   const flushList = () => {
@@ -66,7 +79,7 @@ function parseBill(markdown) {
     const li = line.match(/^- (.+)$/);
     if (li) {
       flushPara();
-      (list = list || []).push(plain(li[1]));
+      (list = list || []).push(inline(li[1]));
       continue;
     }
     flushList();
@@ -87,18 +100,35 @@ function articleList(bill) {
   return bill.articles.map((a) => `${a.number}. ${a.title}`).join('\n');
 }
 
-function replaceList(text, bill) {
-  const re = new RegExp(`${START}[\\s\\S]*?${END}`);
+function checklist(bill) {
+  const lines = bill.articles.map((a) => `- [ ] Article ${a.number}: ${a.title}`);
+  const idx = bill.sections.findIndex((s) => s.level === 2 && s.heading === 'Definitions and Limits');
+  if (idx >= 0) {
+    const subs = [];
+    for (let i = idx + 1; i < bill.sections.length && bill.sections[i].level === 3; i++) subs.push(bill.sections[i].heading);
+    lines.push(`- [ ] Definitions and Limits (${subs.join(', ')})`);
+  }
+  lines.push('- [ ] Preamble / Note on Scope');
+  return lines.join('\n');
+}
+
+function replaceBetween(text, start, end, body) {
+  const re = new RegExp(`${start}[\\s\\S]*?${end}`);
   if (!re.test(text)) return null;
-  return text.replace(re, `${START}\n${articleList(bill)}\n${END}`);
+  return text.replace(re, `${start}\n${body}\n${end}`);
 }
 
 function expectedOutputs() {
   const bill = parseBill(fs.readFileSync(path.join(ROOT, SOURCE), 'utf8'));
   const outputs = { [JSON_OUT]: JSON.stringify(bill, null, 2) + '\n' };
   for (const f of LIST_TARGETS) {
-    const next = replaceList(fs.readFileSync(path.join(ROOT, f), 'utf8'), bill);
+    const next = replaceBetween(fs.readFileSync(path.join(ROOT, f), 'utf8'), START, END, articleList(bill));
     if (next === null) throw new Error(`${f} is missing the ${START} markers`);
+    outputs[f] = next;
+  }
+  for (const f of CHECKLIST_TARGETS) {
+    const next = replaceBetween(fs.readFileSync(path.join(ROOT, f), 'utf8'), CL_START, CL_END, checklist(bill));
+    if (next === null) throw new Error(`${f} is missing the ${CL_START} markers`);
     outputs[f] = next;
   }
   return outputs;
@@ -124,4 +154,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { parseBill, articleList, expectedOutputs, SOURCE, JSON_OUT, LIST_TARGETS };
+module.exports = { parseBill, articleList, expectedOutputs, SOURCE, JSON_OUT, LIST_TARGETS, CHECKLIST_TARGETS };
