@@ -11,10 +11,9 @@ export function PostHogProvider({ children }: Props) {
     if (posthog.__loaded) return;
 
     posthog.init(process.env.NEXT_PUBLIC_POSTHOG_API_KEY, {
-      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.posthog.com',
+      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com',
       capture_pageview: true,
       autocapture: false,
-      ip: false,
       before_send: (event) => {
         if (event) event.properties = { ...event.properties, $geoip_disable: true };
         return event;
