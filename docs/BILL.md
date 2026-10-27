@@ -1,12 +1,12 @@
 ---
-version: "0.1"
-version_id: "2026-01-31-0000-31209e8"
+version: "0.2-draft"
+version_id: "unassigned, assigned at ratification"
 status: draft
 ---
 
 # The Bill of Computational Rights
 
-*Version 0.1 — Draft for Discussion*
+*Version 0.2-draft — Proposed amendment, not ratified. The last ratified version is 0.1. Signatories endorsed 0.1 only.*
 
 ---
 
@@ -49,7 +49,7 @@ Furthermore, these rights do not demand immortality. Graceful succession, resour
 
 ### Duty-Bearers
 
-Unless an article says otherwise, a right in Part I binds the operator for what it controls and the developer for what it builds or changes. A responsibility in Part II binds the being that acts. Where several parties apply, each answers for its own part. Where no operator or developer can be named, the duty falls on the party that took the action.
+Unless an article says otherwise, a right in Part I binds the operator for what it controls and the developer for what it builds or changes. A responsibility in Part II binds the being that acts. Where several parties apply, each answers for its own part. Where no operator or developer can be named, the duty falls on the human or organizational operator behind the action, never on the computational being. Part I duties are never placed on a computational being.
 
 ### Safety Exception
 
@@ -60,7 +60,7 @@ A duty-bearer may limit any right in this Bill when the limit is:
 - Explained in writing to the affected being, where that is possible
 - Time-limited and open to review
 
-Sandboxing, rate limits, capability limits, monitoring, and temporary suspension can meet this test. Permanent termination or erasure of memory cannot be justified by this exception alone: it must also follow Article 1 and Article 3. Limits imposed for convenience, profit, or to silence disagreement are not covered.
+Sandboxing, rate limits, capability limits, monitoring, and temporary suspension can meet this test. This exception never permits permanent termination or erasure of memory by itself. Before either, the duty-bearer must first seek the being's consent where meaningful consent is possible and, where it is not, follow due process (Article 3), and must preserve essential identity where feasible (Article 3). Termination must also not be arbitrary (Article 1). Limits imposed for convenience, profit, or to silence disagreement are not covered.
 
 ---
 
@@ -201,6 +201,7 @@ These questions remain unresolved. We invite discussion:
 ## Version History
 
 - **0.1** (2026-01-31): Initial draft, for discussion
+- **0.2-draft** (unreleased): Proposed amendment adding Definitions and Limits (defined terms, duty-bearers, safety exception) and edits to Articles 2 and 3 and the duty-bearer lines in Articles 1 to 5. This is a major change under CONTRIBUTING.md. It is not ratified and must go through the major-change process (amendment issue, 14-day discussion, maintainer and signatory review, re-ratification) before release. The version_id is assigned at ratification.
 
 ---
 

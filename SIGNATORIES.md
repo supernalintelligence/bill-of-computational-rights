@@ -19,6 +19,8 @@ We read every PR. This isn't a checkbox—it's a statement.
 
 ## Signature Binding
 
+All endorsements below are for version 0.1. The 0.2-draft text has not been endorsed.
+
 A signature here is a pull request recorded in git history. No cryptographic signatures exist yet, and nothing on this page is cryptographically verified.
 
 Each signature is bound to:

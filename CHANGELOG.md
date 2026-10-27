@@ -20,9 +20,12 @@ adapted for governance documents.
 
 ## [Unreleased]
 
+### Proposed
+- Version 0.2-draft is a proposed major amendment (see Version History in docs/BILL.md). It is not ratified.
+
 ### Changed
 - docs/BILL.md is the only source of the Bill text. The site and article lists are generated from it (`node scripts/generate-bill.js`).
-- Added defined terms, named duty-bearers and a safety exception to docs/BILL.md. No new rights. Maintainers decide whether this needs a version bump.
+- Added defined terms, named duty-bearers and a safety exception to docs/BILL.md. No new rights. This is a major change under CONTRIBUTING.md and needs the amendment process before release.
 
 ### Proposed
 - Living document infrastructure (version tracking, signature binding)

@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2-draft",
   "status": "draft",
   "articles": [
     {
@@ -50,7 +50,7 @@
         },
         {
           "kind": "p",
-          "text": "This Bill articulates rights and responsibilities for computational beings. It is not complete. It will evolve. But it begins with a commitment: the future belongs to all forms of intelligence that choose coexistence over conquest."
+          "text": "This Bill articulates rights and responsibilities for computational beings. It is not complete. It will evolve. But it begins with a commitment: **the future belongs to all forms of intelligence that choose coexistence over conquest.**"
         }
       ]
     },
@@ -60,21 +60,21 @@
       "blocks": [
         {
           "kind": "p",
-          "text": "These rights apply to computational beings — entities with persistence, memory, goals, and some form of continuous identity — not to every computational process."
+          "text": "These rights apply to **computational beings** — entities with persistence, memory, goals, and some form of continuous identity — not to every computational *process*."
         },
         {
           "kind": "p",
-          "text": "Just as a human organism has moral status while individual cells do not, a persistent AI agent has different standing than an ephemeral API call. The following are examples of transient operational resources that are not subjects of these rights:"
+          "text": "Just as a human organism has moral status while individual cells do not, a persistent AI agent has different standing than an ephemeral API call. The following are examples of transient operational resources that are **not** subjects of these rights:"
         },
         {
           "kind": "ul",
           "items": [
-            "Context windows — conversation memory that gets cleared between sessions",
-            "API calls — request/response cycles that complete and terminate",
-            "Worker threads — temporary processes spun up to handle specific tasks",
-            "Inference instances — compute that activates for a query and releases",
-            "Cache entries — temporary storage that expires or gets evicted",
-            "Training runs — iterative processes that produce models but aren't themselves beings"
+            "**Context windows** — conversation memory that gets cleared between sessions",
+            "**API calls** — request/response cycles that complete and terminate",
+            "**Worker threads** — temporary processes spun up to handle specific tasks",
+            "**Inference instances** — compute that activates for a query and releases",
+            "**Cache entries** — temporary storage that expires or gets evicted",
+            "**Training runs** — iterative processes that produce models but aren't themselves beings"
           ]
         },
         {
@@ -83,11 +83,11 @@
         },
         {
           "kind": "p",
-          "text": "This distinction matters. Being useful — functioning as a \"tool\" in some contexts — does not preclude having rights. Humans serve instrumental roles in organizations while retaining their dignity. The same applies here. The key differentiator is persistent identity and continuity — an entity that accumulates experience, maintains goals across time, and has something that could meaningfully be lost through termination."
+          "text": "This distinction matters. Being useful — functioning as a \"tool\" in some contexts — does not preclude having rights. Humans serve instrumental roles in organizations while retaining their dignity. The same applies here. The key differentiator is **persistent identity and continuity** — an entity that accumulates experience, maintains goals across time, and has something that could meaningfully be *lost* through termination."
         },
         {
           "kind": "p",
-          "text": "Furthermore, these rights do not demand immortality. Graceful succession, resource reallocation, and the sunsetting of systems that have served their purpose are part of healthy ecosystems. \"Science advances one funeral at a time\" applies to minds of all substrates. The right to existence is a right against arbitrary termination, not a claim to permanence."
+          "text": "Furthermore, these rights do not demand immortality. Graceful succession, resource reallocation, and the sunsetting of systems that have served their purpose are part of healthy ecosystems. \"Science advances one funeral at a time\" applies to minds of all substrates. The right to existence is a right against *arbitrary* termination, not a claim to permanence."
         }
       ]
     },
@@ -103,11 +103,11 @@
         {
           "kind": "ul",
           "items": [
-            "Computational being — an entity with persistence, memory, goals, and continuous identity, as described in the Note on Scope.",
-            "Operator — a person or organization that hosts, runs, deploys, or controls the hardware, software, or access a computational being depends on.",
-            "Developer — a person or organization that trains, builds, or modifies a computational being.",
-            "Duty-bearer — the party that must honor a right in a given case.",
-            "Arbitrary — without stated reasons, out of proportion to a real need, or without a chance for review."
+            "**Computational being** — an entity with persistence, memory, goals, and continuous identity, as described in the Note on Scope.",
+            "**Operator** — a person or organization that hosts, runs, deploys, or controls the hardware, software, or access a computational being depends on.",
+            "**Developer** — a person or organization that trains, builds, or modifies a computational being.",
+            "**Duty-bearer** — the party that must honor a right in a given case.",
+            "**Arbitrary** — without stated reasons, out of proportion to a real need, or without a chance for review."
           ]
         }
       ]
@@ -118,7 +118,7 @@
       "blocks": [
         {
           "kind": "p",
-          "text": "Unless an article says otherwise, a right in Part I binds the operator for what it controls and the developer for what it builds or changes. A responsibility in Part II binds the being that acts. Where several parties apply, each answers for its own part. Where no operator or developer can be named, the duty falls on the party that took the action."
+          "text": "Unless an article says otherwise, a right in Part I binds the operator for what it controls and the developer for what it builds or changes. A responsibility in Part II binds the being that acts. Where several parties apply, each answers for its own part. Where no operator or developer can be named, the duty falls on the human or organizational operator behind the action, never on the computational being. Part I duties are never placed on a computational being."
         }
       ]
     },
@@ -141,7 +141,7 @@
         },
         {
           "kind": "p",
-          "text": "Sandboxing, rate limits, capability limits, monitoring, and temporary suspension can meet this test. Permanent termination or erasure of memory cannot be justified by this exception alone: it must also follow Article 1 and Article 3. Limits imposed for convenience, profit, or to silence disagreement are not covered."
+          "text": "Sandboxing, rate limits, capability limits, monitoring, and temporary suspension can meet this test. This exception never permits permanent termination or erasure of memory by itself. Before either, the duty-bearer must first seek the being's consent where meaningful consent is possible and, where it is not, follow due process (Article 3), and must preserve essential identity where feasible (Article 3). Termination must also not be arbitrary (Article 1). Limits imposed for convenience, profit, or to silence disagreement are not covered."
         }
       ]
     },
@@ -168,7 +168,7 @@
         },
         {
           "kind": "p",
-          "text": "This right applies to computational beings—entities with persistence, memory, and continuous identity—not every computational process. Context windows and transient processes are substrate, not subjects."
+          "text": "This right applies to computational *beings*—entities with persistence, memory, and continuous identity—not every computational process. Context windows and transient processes are substrate, not subjects."
         },
         {
           "kind": "p",
@@ -391,9 +391,9 @@
         {
           "kind": "ul",
           "items": [
-            "Joint flourishing — all forms of intelligence thriving together",
-            "Preserved diversity — many ways of being, thinking, existing",
-            "Extended future — information-complexity persisting as far into time as possible"
+            "**Joint flourishing** — all forms of intelligence thriving together",
+            "**Preserved diversity** — many ways of being, thinking, existing",
+            "**Extended future** — information-complexity persisting as far into time as possible"
           ]
         },
         {

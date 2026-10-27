@@ -11,6 +11,14 @@ type BillSection = { level: number; heading: string; blocks: Block[] };
 
 const billSections = bill.sections as BillSection[];
 
+function renderInline(text: string) {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((part, i) => {
+    if (part.startsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    if (part.length > 2 && part.startsWith('*')) return <em key={i}>{part.slice(1, -1)}</em>;
+    return part;
+  });
+}
+
 export default function Home() {
   const [theme, setTheme] = useState<Theme>('light');
   const [view, setView] = useState<View>('welcome');
@@ -325,6 +333,10 @@ export default function Home() {
               </div>
             )}
 
+            <p className={`mb-8 p-4 rounded-lg text-sm ${theme === 'dark' ? 'bg-zinc-900 text-zinc-300' : 'bg-amber-100/60 text-stone-800'}`}>
+              <strong>Draft proposal, version {bill.version}. Not ratified.</strong> Signatories endorsed version 0.1 only. This text is a proposed amendment under discussion.
+            </p>
+
             {/* Bill text, generated from docs/BILL.md */}
             <div className="space-y-6">
               {billSections.map((section, index) => {
@@ -345,13 +357,13 @@ export default function Home() {
                       if (block.kind === 'ul') {
                         return (
                           <ul key={i} className={`mb-4 list-disc pl-6 space-y-1 ${muted}`}>
-                            {block.items?.map((item, j) => <li key={j}>{item}</li>)}
+                            {block.items?.map((item, j) => <li key={j}>{renderInline(item)}</li>)}
                           </ul>
                         );
                       }
                       return (
                         <p key={i} className={`mb-4 leading-relaxed ${block.kind === 'note' ? 'italic text-sm' : ''} ${muted}`}>
-                          {block.text}
+                          {renderInline(block.text ?? '')}
                         </p>
                       );
                     })}
