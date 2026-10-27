@@ -14,6 +14,11 @@ export function PostHogProvider({ children }: Props) {
       api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.posthog.com',
       capture_pageview: true,
       autocapture: false,
+      ip: false,
+      before_send: (event) => {
+        if (event) event.properties = { ...event.properties, $geoip_disable: true };
+        return event;
+      },
       disable_session_recording: true,
       enable_heatmaps: false,
       capture_pageleave: false,
