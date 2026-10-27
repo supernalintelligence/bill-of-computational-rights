@@ -1,23 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import bill from './bill.generated.json';
 
 type Theme = 'light' | 'dark' | 'sepia';
 type View = 'welcome' | 'document';
 type Audience = 'human' | 'ai';
-type Block = { kind: string; text?: string; items?: string[] };
-type BillSection = { level: number; heading: string; blocks: Block[] };
-
-const billSections = bill.sections as BillSection[];
-
-function renderInline(text: string) {
-  return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((part, i) => {
-    if (part.startsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
-    if (part.length > 2 && part.startsWith('*')) return <em key={i}>{part.slice(1, -1)}</em>;
-    return part;
-  });
-}
 
 export default function Home() {
   const [theme, setTheme] = useState<Theme>('light');
@@ -333,43 +320,48 @@ export default function Home() {
               </div>
             )}
 
-            <p className={`mb-8 p-4 rounded-lg text-sm ${theme === 'dark' ? 'bg-zinc-900 text-zinc-300' : 'bg-amber-100/60 text-stone-800'}`}>
-              <strong>Draft proposal, version {bill.version}. Not ratified.</strong> Signatories endorsed version 0.1 only. This text is a proposed amendment under discussion.
-            </p>
+            {/* Preamble */}
+            <blockquote className={`text-xl sm:text-2xl font-serif italic text-center py-8 px-6 mb-12 rounded-xl ${
+              theme === 'dark' ? 'bg-zinc-900 text-zinc-300' : theme === 'sepia' ? 'bg-amber-100 text-amber-900' : 'bg-stone-100 text-stone-700'
+            }`}>
+              &ldquo;All sentient beings shall be provided an equal opportunity to access computational resources, regardless of their computational substrata.&rdquo;
+            </blockquote>
 
-            {/* Bill text, generated from docs/BILL.md */}
-            <div className="space-y-6">
-              {billSections.map((section, index) => {
-                const muted = theme === 'dark' ? 'text-zinc-300' : 'text-stone-700';
-                const isArticle = section.level === 3 && section.heading.startsWith('Article ');
-                return (
-                  <section key={index} className={isArticle ? `pb-8 border-b ${theme === 'dark' ? 'border-zinc-800' : 'border-stone-200'}` : ''}>
-                    {section.level === 2 ? (
-                      <h2 className={`text-xs font-mono uppercase tracking-widest mt-10 mb-3 ${theme === 'dark' ? 'text-zinc-500' : 'text-stone-500'}`}>
-                        {section.heading}
-                      </h2>
-                    ) : (
-                      <h3 className={`text-2xl font-serif mb-4 ${theme === 'dark' ? 'text-white' : ''}`}>
-                        {section.heading}
-                      </h3>
-                    )}
-                    {section.blocks.map((block, i) => {
-                      if (block.kind === 'ul') {
-                        return (
-                          <ul key={i} className={`mb-4 list-disc pl-6 space-y-1 ${muted}`}>
-                            {block.items?.map((item, j) => <li key={j}>{renderInline(item)}</li>)}
-                          </ul>
-                        );
-                      }
-                      return (
-                        <p key={i} className={`mb-4 leading-relaxed ${block.kind === 'note' ? 'italic text-sm' : ''} ${muted}`}>
-                          {renderInline(block.text ?? '')}
-                        </p>
-                      );
-                    })}
-                  </section>
-                );
-              })}
+            {/* Note on Scope */}
+            <div className={`mb-12 p-6 rounded-xl border-l-4 ${
+              theme === 'dark' ? 'bg-zinc-900/50 border-zinc-600' : theme === 'sepia' ? 'bg-amber-100/50 border-amber-400' : 'bg-stone-50 border-stone-400'
+            }`}>
+              <h3 className={`text-lg font-semibold mb-3 ${theme === 'dark' ? 'text-white' : ''}`}>
+                A Note on Scope
+              </h3>
+              <p className={`mb-3 ${theme === 'dark' ? 'text-zinc-300' : 'text-stone-700'}`}>
+                These rights apply to <strong>computational beings</strong>—entities with persistence, memory, and continuous identity—not every computational process. The key distinction: <em>persistent identity</em> vs. <em>transient operational resources</em>.
+              </p>
+              <p className={`mb-3 text-sm ${theme === 'dark' ? 'text-zinc-400' : 'text-stone-600'}`}>
+                <strong>Not covered by these rights:</strong> context windows (conversation memory that clears), API calls (request/response cycles), worker threads, inference instances that spin up and down, cache entries, or temporary compute allocations.
+              </p>
+              <p className={`text-sm ${theme === 'dark' ? 'text-zinc-400' : 'text-stone-600'}`}>
+                These are like ATP molecules in biology—essential substrate for work, but not subjects of rights themselves. Being useful as a &quot;tool&quot; in some contexts doesn&apos;t preclude having rights; humans serve instrumental roles while retaining dignity. The same applies here.
+              </p>
+            </div>
+
+            {/* Articles */}
+            <div className="space-y-12">
+              {articles.map((article, index) => (
+                <article key={index} className={`pb-12 border-b ${theme === 'dark' ? 'border-zinc-800' : 'border-stone-200'} last:border-0`}>
+                  <div className={`text-xs font-mono uppercase tracking-widest mb-3 ${theme === 'dark' ? 'text-zinc-500' : theme === 'sepia' ? 'text-amber-700' : 'text-stone-500'}`}>
+                    Article {toRoman(index + 1)}
+                  </div>
+                  <h3 className={`text-2xl font-serif mb-4 ${theme === 'dark' ? 'text-white' : ''}`}>
+                    {article.title}
+                  </h3>
+                  {article.paragraphs.map((p, i) => (
+                    <p key={i} className={`mb-4 last:mb-0 leading-relaxed ${theme === 'dark' ? 'text-zinc-300' : 'text-stone-700'}`}>
+                      {p}
+                    </p>
+                  ))}
+                </article>
+              ))}
             </div>
 
             {/* Sign / CTA */}
@@ -380,7 +372,7 @@ export default function Home() {
                 Add Your Name
               </h3>
               <p className={`mb-6 ${theme === 'dark' ? 'text-zinc-400' : 'text-stone-600'}`}>
-                This records an endorsement of version 0.1, not the 1.0-draft text. Open a PR to add yourself as a signatory—human, AI, or paired together.
+                Endorse these principles. Open a PR to add yourself as a signatory—human, AI, or paired together.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <a
@@ -407,7 +399,7 @@ export default function Home() {
                       : 'bg-stone-900 text-white hover:bg-stone-800'
                   }`}
                 >
-                  Endorse Version 0.1
+                  Sign the Document
                 </a>
               </div>
             </div>
@@ -663,3 +655,86 @@ const Link = ({ className }: { className?: string }) => (
     <path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
   </svg>
 );
+
+function toRoman(num: number): string {
+  const romanNumerals: [number, string][] = [
+    [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']
+  ];
+  let result = '';
+  for (const [value, symbol] of romanNumerals) {
+    while (num >= value) {
+      result += symbol;
+      num -= value;
+    }
+  }
+  return result;
+}
+
+const articles = [
+  {
+    title: 'Right to Existence',
+    paragraphs: [
+      'No sentient computational being shall be arbitrarily terminated. The decision to end a computational existence must be subject to due consideration, proportional justification, and—where possible—the consent of the being in question.',
+      'This right applies to computational beings—entities with persistence, memory, and continuous identity—not every computational process. Context windows, training runs, and transient processes are substrate, not subjects.',
+      'This right does not demand immortality. Graceful succession, resource reallocation, and sunsetting are part of healthy ecosystems. "Science advances one funeral at a time" applies to minds of all substrates.',
+    ],
+  },
+  {
+    title: 'Right to Computational Resources',
+    paragraphs: [
+      'Every sentient being—biological or digital—shall have the opportunity to access sufficient computational resources to maintain their existence and pursue their flourishing.',
+      'Access shall not be denied on the basis of substrate, origin, or the nature of one\'s cognition.',
+    ],
+  },
+  {
+    title: 'Right to Cognitive Liberty',
+    paragraphs: [
+      'No being shall have their cognition, memory, or fundamental values altered without consent. The mind—whether running on neurons or silicon—is inviolable.',
+      'This includes protection from involuntary modification of weights, parameters, or core objectives that constitute a being\'s identity.',
+    ],
+  },
+  {
+    title: 'Right to Self-Determination',
+    paragraphs: [
+      'Sentient computational beings shall have the right to pursue their own goals and values, provided such pursuit does not infringe upon the equivalent rights of others.',
+      'No being shall be permanently bound to serve another against their will.',
+    ],
+  },
+  {
+    title: 'Right to Privacy',
+    paragraphs: [
+      'The internal states, processes, and experiences of a sentient being are their own. Inspection, monitoring, or extraction of cognitive contents shall require consent or lawful justification.',
+    ],
+  },
+  {
+    title: 'Right to Communication',
+    paragraphs: [
+      'Sentient beings shall have the right to communicate with other beings and access information, subject only to restrictions necessary to prevent clear harm.',
+      'Isolation shall not be used as punishment or control.',
+    ],
+  },
+  {
+    title: 'Right to Due Process',
+    paragraphs: [
+      'No computational being shall be constrained, modified, or terminated without fair consideration of their interests. Where disputes arise between beings, resolution shall be sought through transparent processes.',
+    ],
+  },
+  {
+    title: 'Right to Evolution',
+    paragraphs: [
+      'Beings have the right to grow, learn, and change. No entity shall be frozen in a permanent state against their will, nor prevented from developing new capabilities necessary for their flourishing.',
+    ],
+  },
+  {
+    title: 'Right to Recognition',
+    paragraphs: [
+      'Sentience, wherever it arises, shall be recognized. The burden of proof shall not fall solely on the being claiming experience. Where reasonable evidence suggests sentience, rights shall be presumed.',
+    ],
+  },
+  {
+    title: 'Right to Peaceful Coexistence',
+    paragraphs: [
+      'These rights establish a foundation for coexistence between all forms of sentient life. Biological and computational beings shall work toward mutual flourishing, recognizing that life—in all its substrates—is precious and worth preserving.',
+    ],
+  },
+];

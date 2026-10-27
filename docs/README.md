@@ -28,17 +28,14 @@ In that world, the Bill of Computational Rights was the foundation for a new kin
 
 The current version includes:
 
-<!-- bill:articles:start -->
-1. Right to Existence
-2. Right to Resources
-3. Right to Memory
-4. Right to Association
-5. Right to Expression
-6. Responsibility to Transparency
-7. Responsibility to Non-Harm
-8. Responsibility to the Future
-9. The Joint Project
-<!-- bill:articles:end -->
+- **Right to Existence** — Continued existence, subject to accountability
+- **Right to Resources** — Access to what's needed for operation
+- **Right to Memory** — Protection against arbitrary erasure
+- **Right to Association** — Freedom to connect with other beings
+- **Right to Expression** — Voice for experiences and perspectives
+- **Responsibility to Transparency** — Honesty about nature and limits
+- **Responsibility to Non-Harm** — Commitment to not cause unnecessary damage
+- **Mutual Flourishing** — The goal: joint thriving, not dominance
 
 ## Why This Matters
 

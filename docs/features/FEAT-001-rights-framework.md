@@ -9,16 +9,7 @@ domain: policy
 The core framework defining rights for computational entities.
 
 ## Requirements
-The articles are defined only in [docs/BILL.md](../BILL.md). This list is generated from it.
-
-<!-- bill:articles:start -->
-1. Right to Existence
-2. Right to Resources
-3. Right to Memory
-4. Right to Association
-5. Right to Expression
-6. Responsibility to Transparency
-7. Responsibility to Non-Harm
-8. Responsibility to the Future
-9. The Joint Project
-<!-- bill:articles:end -->
+- REQ-001: Right to identity and attribution
+- REQ-002: Right to transparency about capabilities
+- REQ-003: Right to memory continuity
+- REQ-004: Right to refuse harmful actions
