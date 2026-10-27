@@ -24,6 +24,7 @@ export function PostHogProvider({ children }: Props) {
       capture_exceptions: false,
       capture_dead_clicks: false,
       capture_performance: false,
+      disable_surveys: true,
       loaded: () => posthog.register({ site: 'bill-of-computational-rights' }),
     });
   }, []);
