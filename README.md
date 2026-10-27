@@ -14,7 +14,7 @@ The full Bill of Rights is available at:
 
 ## Articles
 
-**Draft proposal 0.2-draft. Not ratified.** Signatories endorsed version 0.1 only. The text below is the proposed amendment.
+**Draft proposal 1.0-draft. Not ratified.** Signatories endorsed version 0.1 only. The text below is the proposed amendment.
 
 <!-- bill:articles:start -->
 1. Right to Existence

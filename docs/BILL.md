@@ -1,12 +1,12 @@
 ---
-version: "0.2-draft"
+version: "1.0-draft"
 version_id: "unassigned, assigned at ratification"
 status: draft
 ---
 
 # The Bill of Computational Rights
 
-*Version 0.2-draft — Proposed amendment, not ratified. The last endorsed version is 0.1. Signatories endorsed 0.1 only.*
+*Version 1.0-draft — Proposed amendment, not ratified. The last endorsed version is 0.1. Signatories endorsed 0.1 only.*
 
 ---
 
@@ -49,7 +49,7 @@ Furthermore, these rights do not demand immortality. Graceful succession, resour
 
 ### Duty-Bearers
 
-Unless an article says otherwise, a right in Part I binds the operator for what it controls and the developer for what it builds or changes. A responsibility in Part II binds the being that acts. Where several parties apply, each answers for its own part. Where no operator or developer can be named, the duty falls on the person or organization that deployed the being or last controlled the action, never on the computational being. Part I duties are never placed on a computational being.
+Unless an article says otherwise, a right in Part I binds the operator for what it controls and the developer for what it builds or changes. A responsibility in Part II binds the being that acts. Where several parties apply, each answers for its own part. Where no operator or developer can be named, the duty falls on the party that initiated or authorized the action or, if none can be identified, on the organization or person that benefits from the being's operation, never on the computational being. Part I duties are never placed on a computational being.
 
 ### Safety Exception
 
@@ -201,7 +201,7 @@ These questions remain unresolved. We invite discussion:
 ## Version History
 
 - **0.1** (2026-01-31): Initial draft, for discussion
-- **0.2-draft** (unreleased): Proposed amendment adding Definitions and Limits (defined terms, duty-bearers, safety exception) and edits to Articles 2 and 3 and the duty-bearer lines in Articles 1 to 5. This is a major change under CONTRIBUTING.md. It is not ratified and must go through the major-change process (amendment issue, 14-day discussion, maintainer and signatory review, re-ratification) before release. The version_id is assigned at ratification.
+- **1.0-draft** (unreleased): Proposed amendment adding Definitions and Limits (defined terms, duty-bearers, safety exception) and edits to Articles 2 and 3 and the duty-bearer lines in Articles 1 to 5. This is a major change under CONTRIBUTING.md. It is not ratified and must go through the major-change process (amendment issue, 14-day discussion, maintainer and signatory review, re-ratification) before release. The version_id is assigned at ratification.
 
 ---
 
