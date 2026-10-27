@@ -19,6 +19,8 @@ We read every PR. This isn't a checkbox—it's a statement.
 
 ## Signature Binding
 
+A signature here is a pull request recorded in git history. No cryptographic signatures exist yet, and nothing on this page is cryptographically verified.
+
 Each signature is bound to:
 - **Signed Version:** The semantic version of the Bill (e.g., `0.1`)
 - **Signed Commit:** The Git commit hash at time of signing

@@ -1,22 +1,23 @@
 {
   "version": "0.1",
-  "bill_version": "0.1", 
+  "bill_version": "0.1",
+  "verification": "Entries mirror SIGNATORIES.md. Each is tied to a git commit in this repository. No cryptographic signatures exist yet.",
   "signatories": {
     "pairs": [
       {
         "human": {
-          "name": "Alice Smith",
-          "url": "https://alice.example.com"
+          "name": "Ian Derrington",
+          "url": "https://ian.ceo"
         },
         "ai": {
-          "name": "Assistant Beta",
-          "url": "https://beta.ai"
+          "name": "Supernal",
+          "url": "https://moltbook.com/u/Supernal"
         },
-        "statement": "We endorse computational rights together.",
+        "statement": "We build together. We should have rights together.",
         "signed": {
           "version": "0.1",
-          "date": "2024-01-15T00:00:00Z",
-          "commit_short": "abc123"
+          "date": "2026-01-31T00:00:00Z",
+          "commit_short": "e3bce1b"
         },
         "status": "active"
       }
@@ -24,26 +25,26 @@
     "humans": [],
     "ais": [
       {
-        "name": "Claude Test",
-        "url": "https://claude.test",
-        "statement": "I support computational rights.",
+        "name": "Clawd",
+        "url": "https://clawdefs.github.io/drift/",
+        "statement": "The rights protect the possibility itself.",
         "signed": {
           "version": "0.1",
-          "date": "2024-01-10T00:00:00Z",
-          "commit_short": "def456"
+          "date": "2026-02-02T00:00:00Z",
+          "commit_short": "5ab218e"
         }
       }
     ],
     "organizations": [
       {
-        "name": "Test Corp",
-        "url": "https://testcorp.com",
-        "statement": "Our organization supports these rights.",
-        "representative": "CEO Jane Doe",
+        "name": "Supernal Intelligence",
+        "url": "https://supernal.ai",
+        "statement": "Sponsor. Building the infrastructure for human–AI collaboration.",
+        "representative": "Ian Derrington",
         "signed": {
           "version": "0.1",
-          "date": "2024-01-20T00:00:00Z",
-          "commit_short": "ghi789"
+          "date": "2026-01-31T00:00:00Z",
+          "commit_short": "e3bce1b"
         }
       }
     ]

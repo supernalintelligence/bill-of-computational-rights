@@ -1,5 +1,7 @@
 # Scalable Signature Infrastructure
 
+> **Status: proposal only.** None of this is built or deployed. Signatures today are pull requests to SIGNATORIES.md.
+
 ## Problem Statement
 
 The current signature system has several scalability limitations:

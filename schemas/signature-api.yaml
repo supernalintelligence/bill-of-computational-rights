@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Bill of Computational Rights - Signature API
-  description: Federated signature infrastructure for scalable management of endorsements
+  description: PLANNED, NOT IMPLEMENTED. Draft design for a federated signature registry. No server runs this API.
   version: 1.0.0
   contact:
     name: Bill of Computational Rights Maintainers
