@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
-const { expectedOutputs, parseBill, SOURCE, LIST_TARGETS } = require('../../scripts/generate-bill');
+const { expectedOutputs, parseBill, inline, SOURCE, LIST_TARGETS } = require('../../scripts/generate-bill');
 
 const ROOT = path.join(__dirname, '../..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -52,7 +52,7 @@ describe('one canonical Bill text', () => {
     const docs = ['README.md', 'CONTRIBUTING.md', ...walk(path.join(ROOT, 'docs')).concat(walk(path.join(ROOT, '.github'))).map((f) => path.relative(ROOT, f))]
       .filter((f) => f.endsWith('.md') && f !== SOURCE && f !== 'CHANGELOG.md');
     for (const f of docs) {
-      const text = read(f).replace(/<!-- bill:(articles|checklist):start -->[\s\S]*?<!-- bill:\1:end -->/, '');
+      const text = read(f).replace(/<!-- bill:(articles|checklist):start -->[\s\S]*?<!-- bill:\1:end -->/g, '');
       expect({ file: f, hit: /^\s*(?:[-*]|\d+\.)\s+(?:\[ \]\s+)?\**(Article \d+|Right to|Responsibility to) /m.test(text) }).toEqual({ file: f, hit: false });
     }
     expect(LIST_TARGETS.length).toBeGreaterThan(0);
@@ -68,6 +68,18 @@ describe('one canonical Bill text', () => {
       const body = text.slice(start, end === -1 ? undefined : end);
       expect(body).toMatch(/Duty-bearers: /);
     }
+  });
+});
+
+describe('generator refuses markdown the site cannot render', () => {
+  test('unbalanced asterisks fail loudly', () => {
+    expect(() => inline('A **bold claim with no end')).toThrow(/unbalanced/);
+    expect(() => inline('One * star')).toThrow(/unbalanced/);
+    expect(inline('A **balanced** and *emphasised* line')).toBe('A **balanced** and *emphasised* line');
+  });
+
+  test('links and html fail loudly', () => {
+    expect(() => inline('see [x](http://y)')).toThrow(/cannot render/);
   });
 });
 
@@ -94,7 +106,7 @@ describe('draft status is not presented as ratified', () => {
     const text = read(SOURCE);
     expect(text).toMatch(/consent where meaningful consent is possible/);
     expect(text).toMatch(/due process \(Article 3\)/);
-    expect(text).toMatch(/never on the computational being/);
+    expect(text).toMatch(/person or organization that deployed the being or last controlled the action, never on the computational being/);
   });
 
   test('CI runs the sync check and the unit tests', () => {
@@ -123,7 +135,7 @@ describe('signature record is honest', () => {
       ...s.ais.map((x) => x.name),
       ...s.organizations.map((x) => x.name),
     ];
-    for (const n of names) expect(md).toContain(n);
+    for (const n of names) expect(md).toMatch(new RegExp('\\[' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\]'));
     expect(JSON.stringify(data)).not.toMatch(/example\.com|Test Corp|Claude Test|Alice Smith/);
     expect(data.counts.total).toBe(names.length - s.pairs.length);
   });
@@ -165,10 +177,10 @@ describe('privacy page matches what loads', () => {
     const optional = /if \(!process\.env\.NEXT_PUBLIC_POSTHOG_API_KEY\) return/.test(provider);
     expect(optional).toBe(true);
     expect(legal).toMatch(/loads nothing otherwise/);
-    for (const flag of ['autocapture: false', 'disable_session_recording: true', 'enable_heatmaps: false', 'capture_pageleave: false', 'capture_exceptions: false']) {
+    for (const flag of ['autocapture: false', 'disable_session_recording: true', 'enable_heatmaps: false', 'capture_pageleave: false', 'capture_exceptions: false', 'capture_dead_clicks: false', 'capture_performance: false']) {
       expect(provider).toContain(flag);
     }
-    expect(legal).toMatch(/session recording, heatmaps, page-leave events and error capture are all off/);
+    expect(legal).toMatch(/session recording, heatmaps, page-leave events, dead-click capture, performance capture and error capture are all off/);
     expect(legal).toMatch(/host set at deployment/);
   });
 });

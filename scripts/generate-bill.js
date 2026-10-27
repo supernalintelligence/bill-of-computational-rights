@@ -26,7 +26,24 @@ function inline(text) {
   if (/\[[^\]]*\]\([^)]*\)|`|<[a-zA-Z/]|!\[|(^|\s)_[^_\s]/.test(t)) {
     throw new Error(`${SOURCE}: markdown the site cannot render (link, code, html, image or underscore emphasis): ${t.slice(0, 80)}`);
   }
+  checkBalanced(t);
   return t;
+}
+
+function checkBalanced(t) {
+  const strong = (t.match(/\*\*/g) || []).length;
+  const single = (t.replace(/\*\*/g, '').match(/\*/g) || []).length;
+  if (strong % 2 || single % 2) throw new Error(`${SOURCE}: unbalanced * or ** emphasis: ${t.slice(0, 80)}`);
+}
+
+function checkLine(line) {
+  const bad =
+    /^\s+[-*] /.test(line) ? 'nested list' :
+    /^\d+[.)] /.test(line) ? 'numbered list' :
+    /^>/.test(line) ? 'blockquote' :
+    /^#{4,} /.test(line) ? 'heading deeper than ###' :
+    /^\s*\|/.test(line) ? 'table' : null;
+  if (bad) throw new Error(`${SOURCE}: ${bad} is not supported by the site renderer: ${line.slice(0, 80)}`);
 }
 
 function stripEmphasis(text) {
@@ -71,6 +88,7 @@ function parseBill(markdown) {
       continue;
     }
     if (!current) continue;
+    checkLine(line);
     if (/^---\s*$/.test(line) || line.trim() === '') {
       flushPara();
       flushList();
@@ -154,4 +172,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { parseBill, articleList, expectedOutputs, SOURCE, JSON_OUT, LIST_TARGETS, CHECKLIST_TARGETS };
+module.exports = { parseBill, inline, articleList, expectedOutputs, SOURCE, JSON_OUT, LIST_TARGETS, CHECKLIST_TARGETS };

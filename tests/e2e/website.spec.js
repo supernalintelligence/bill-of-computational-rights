@@ -12,7 +12,7 @@ test.describe('Bill of Computational Rights Website', () => {
     await expect(page.locator('h1')).toContainText('Bill of Computational Rights');
     
     // Check that the bill content is visible
-    await expect(page.locator('text=We hold these truths to be self-evident')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Article 1: Right to Existence' })).toBeVisible();
   });
 
   test('navigation works correctly', async ({ page }) => {
