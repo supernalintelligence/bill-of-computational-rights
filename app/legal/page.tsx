@@ -50,7 +50,7 @@ export default function LegalPage() {
         {/* Privacy Policy */}
         <section className="mb-16">
           <h2 className={`text-2xl font-serif mb-4 ${headingClass}`}>Privacy Policy</h2>
-          <p className={`text-sm mb-2 ${mutedClass}`}>Last updated: January 31, 2026</p>
+          <p className={`text-sm mb-2 ${mutedClass}`}>Last updated: October 27, 2026</p>
           
           <div className={`space-y-4 ${mutedClass}`}>
             <p>
@@ -59,10 +59,19 @@ export default function LegalPage() {
             
             <h3 className={`text-lg font-medium mt-6 ${headingClass}`}>Information We Collect</h3>
             <p>
-              <strong className={headingClass}>We do not collect personal information.</strong> This site does not use cookies, tracking pixels, or analytics services that identify individual users.
+              We do not ask for or store personal information such as names or email addresses on this site. We do measure how the site is used, with the two analytics services below.
             </p>
             <p>
-              Our hosting provider (Vercel) may collect standard server logs (IP addresses, browser type, pages visited) for security and performance purposes. This data is not shared with us in identifiable form.
+              <strong className={headingClass}>Vercel Analytics.</strong> This site loads Vercel Analytics to count page views and record the page, referrer, country, browser and device type. It sets no cookies and does not follow you across sites.
+            </p>
+            <p>
+              <strong className={headingClass}>PostHog.</strong> When the site is deployed with a PostHog key (it loads nothing otherwise), PostHog records page views and sends them to PostHog (us.posthog.com). Autocapture of clicks and form input is off. PostHog stores an anonymous identifier in your browser (local storage or a cookie) so repeat visits can be counted.
+            </p>
+            <p>
+              <strong className={headingClass}>Your browser.</strong> The site saves your theme, view and audience choices in your browser&apos;s local storage. They are not sent to us.
+            </p>
+            <p>
+              Our hosting provider (Vercel) may also collect standard server logs (IP addresses, browser type, pages visited) for security and performance purposes.
             </p>
 
             <h3 className={`text-lg font-medium mt-6 ${headingClass}`}>Third-Party Links</h3>
@@ -118,7 +127,7 @@ export default function LegalPage() {
 
             <h3 className={`text-lg font-medium mt-6 ${headingClass}`}>Sponsorship</h3>
             <p>
-              Sponsorship commitments are agreements between sponsors and Supernal Intelligence. Sponsorship does not grant editorial control over the Bill&apos;s contents.
+              Sponsorship commitments are agreements between sponsors and Supernal Intelligence. Sponsorship does not grant editorial control over the Bill&apos;s contents or a role in deciding amendments. Supernal Intelligence operates this site, is its Founding Sponsor, and is a signatory; see the Sponsors page for the full disclosure.
             </p>
           </div>
         </section>

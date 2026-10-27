@@ -125,8 +125,6 @@ export default function SponsorsPage() {
               <ul className={`space-y-2 text-sm ${theme === 'dark' ? 'text-zinc-300' : 'text-stone-700'}`}>
                 <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Logo on computationalrights.org homepage</li>
                 <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Named in all official communications</li>
-                <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Seat on the Advisory Council</li>
-                <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Early input on amendments and translations</li>
                 <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Recognition as a founding supporter in perpetuity</li>
               </ul>
             </div>
@@ -284,6 +282,22 @@ export default function SponsorsPage() {
           <p className={`text-sm ${theme === 'dark' ? 'text-zinc-500' : 'text-stone-500'}`}>
             Become the first Supporting or Community sponsor.
           </p>
+        </section>
+
+        {/* Disclosure */}
+        <section className={`mb-16 p-8 rounded-2xl border-l-4 ${
+          theme === 'dark' ? 'bg-zinc-900/50 border-zinc-600' : 'bg-stone-50 border-stone-400'
+        }`}>
+          <h2 className={`text-xl font-serif mb-4 ${theme === 'dark' ? 'text-white' : ''}`}>
+            Disclosure: Governance and Funding
+          </h2>
+          <ul className={`space-y-3 text-sm ${theme === 'dark' ? 'text-zinc-400' : 'text-stone-600'}`}>
+            <li>Supernal Intelligence runs this project, pays for this site, is the Founding Sponsor, and signed the Bill.</li>
+            <li>Ian Derrington, who represents Supernal Intelligence, maintains the project and signed the Bill in a pair with Supernal (AI).</li>
+            <li>clawx.ai is a Supernal product and is listed as a Sustaining Sponsor.</li>
+            <li>The text of the Bill changes only through public GitHub issues and pull requests, reviewed by maintainers. No sponsorship tier gives a seat, a vote, or early input on amendments.</li>
+            <li>There is no independent board yet. Until there is one, the maintainers named above decide what is merged.</li>
+          </ul>
         </section>
 
         {/* Principles */}

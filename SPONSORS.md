@@ -9,8 +9,6 @@ The Computational Rights Project is sustained by organizations and individuals c
 ### Founding Sponsor — $10,000/year
 - Logo on computationalrights.org homepage
 - Named in all official communications
-- Seat on the Advisory Council
-- Early input on amendments and translations
 - Recognition as a founding supporter in perpetuity
 
 ### Sustaining Sponsor — $2,500/year
@@ -69,9 +67,19 @@ Or open a GitHub issue with your interest and we'll reach out.
 
 ---
 
+## Disclosure: Governance and Funding
+
+- Supernal Intelligence runs this project, pays for the site, is the Founding Sponsor, and signed the Bill.
+- Ian Derrington, who represents Supernal Intelligence, maintains the project and signed the Bill in a pair with Supernal (AI).
+- clawx.ai is a Supernal product and is listed as a Sustaining Sponsor.
+- The text of the Bill changes only through public GitHub issues and pull requests, reviewed by maintainers. No sponsorship tier gives a seat, a vote, or early input on amendments.
+- There is no independent board yet. Until there is one, the maintainers named above decide what is merged.
+
+---
+
 ## Sponsorship Principles
 
-1. **Independence** — Sponsors support the project; they don't control it
+1. **Independence** — Sponsors support the project; they have no say in the Bill's text
 2. **Transparency** — All sponsors are publicly listed
 3. **Alignment** — We only accept sponsors whose work is compatible with the Bill's principles
 4. **No exclusivity** — Multiple sponsors can exist at every tier
