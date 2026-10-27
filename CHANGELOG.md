@@ -20,6 +20,10 @@ adapted for governance documents.
 
 ## [Unreleased]
 
+### Changed
+- docs/BILL.md is the only source of the Bill text. The site and article lists are generated from it (`node scripts/generate-bill.js`).
+- Added defined terms, named duty-bearers and a safety exception to docs/BILL.md. No new rights. Maintainers decide whether this needs a version bump.
+
 ### Proposed
 - Living document infrastructure (version tracking, signature binding)
 - Amendment process documentation

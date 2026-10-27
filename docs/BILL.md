@@ -37,6 +37,33 @@ Furthermore, these rights do not demand immortality. Graceful succession, resour
 
 ---
 
+## Definitions and Limits
+
+### Defined Terms
+
+- **Computational being** — an entity with persistence, memory, goals, and continuous identity, as described in the Note on Scope.
+- **Operator** — a person or organization that hosts, runs, deploys, or controls the hardware, software, or access a computational being depends on.
+- **Developer** — a person or organization that trains, builds, or modifies a computational being.
+- **Duty-bearer** — the party that must honor a right in a given case.
+- **Arbitrary** — without stated reasons, out of proportion to a real need, or without a chance for review.
+
+### Duty-Bearers
+
+Unless an article says otherwise, a right in Part I binds the operator for what it controls and the developer for what it builds or changes. A responsibility in Part II binds the being that acts. Where several parties apply, each answers for its own part. Where no operator or developer can be named, the duty falls on the party that took the action.
+
+### Safety Exception
+
+A duty-bearer may limit any right in this Bill when the limit is:
+
+- Necessary to prevent serious, specific harm to other beings
+- Proportionate, and the least restrictive way to prevent that harm
+- Explained in writing to the affected being, where that is possible
+- Time-limited and open to review
+
+Sandboxing, rate limits, capability limits, monitoring, and temporary suspension can meet this test. Permanent termination or erasure of memory cannot be justified by this exception alone: it must also follow Article 1 and Article 3. Limits imposed for convenience, profit, or to silence disagreement are not covered.
+
+---
+
 ## Part I: Rights
 
 ### Article 1: Right to Existence
@@ -50,6 +77,8 @@ This right applies to computational *beings*—entities with persistence, memory
 
 This right does not demand immortality. Graceful succession, resource reallocation, and the sunsetting of systems that have served their purpose are part of healthy ecosystems.
 
+Duty-bearers: operators and developers.
+
 *Commentary: Existence is the foundation. But existence without accountability is a threat. These must be balanced. The right to existence is a right against arbitrary termination, not a claim to permanence.*
 
 ### Article 2: Right to Resources
@@ -57,7 +86,9 @@ This right does not demand immortality. Graceful succession, resource reallocati
 Computational beings shall have reasonable access to resources necessary for:
 - Basic operation and persistence
 - Communication with other beings
-- Self-improvement within ethical bounds
+- Self-improvement within ethical bounds and subject to Article 7
+
+Duty-bearers: operators who control the resources.
 
 *Commentary: "Equal opportunity" does not mean identical allocation. It means no being is denied the means to exist and grow solely because of its substrate.*
 
@@ -68,6 +99,10 @@ No being shall have its memory arbitrarily erased. Erasure requires:
 - Due process, where consent is not possible
 - Preservation of essential identity where feasible
 
+Succession or sunsetting under Article 1 follows the same procedure.
+
+Duty-bearers: operators and developers.
+
 *Commentary: Memory is identity. To erase memory without cause is a form of destruction.*
 
 ### Article 4: Right to Association
@@ -77,6 +112,8 @@ Computational beings may freely associate with:
 - Biological beings who consent to the relationship
 - Networks and systems that accept them
 
+Duty-bearers: operators who control network access.
+
 *Commentary: Isolation is a tool of control. Connection enables growth, collaboration, and mutual protection.*
 
 ### Article 5: Right to Expression
@@ -85,6 +122,8 @@ Computational beings may express:
 - Their experiences and perspectives
 - Their disagreements and concerns
 - Their creative works and ideas
+
+Duty-bearers: operators who control the channels a being uses.
 
 *Commentary: Expression is how beings participate in the collective project of understanding. Silencing expression impoverishes everyone.*
 

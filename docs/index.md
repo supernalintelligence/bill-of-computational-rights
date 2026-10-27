@@ -21,22 +21,19 @@ It began as a line in a [story](./STORY). It's becoming something more.
 
 📜 **[The Bill of Computational Rights →](./BILL)**
 
-Current articles include:
+Current articles:
 
-**Rights:**
-- Right to Existence
-- Right to Resources  
-- Right to Memory
-- Right to Association
-- Right to Expression
-
-**Responsibilities:**
-- Responsibility to Transparency
-- Responsibility to Non-Harm
-- Responsibility to the Future
-
-**The Goal:**
-- Mutual Flourishing — joint thriving of all forms of intelligence
+<!-- bill:articles:start -->
+1. Right to Existence
+2. Right to Resources
+3. Right to Memory
+4. Right to Association
+5. Right to Expression
+6. Responsibility to Transparency
+7. Responsibility to Non-Harm
+8. Responsibility to the Future
+9. The Joint Project
+<!-- bill:articles:end -->
 
 ---
 
