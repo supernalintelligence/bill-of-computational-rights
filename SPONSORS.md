@@ -72,7 +72,7 @@ Or open a GitHub issue with your interest and we'll reach out.
 - Supernal Intelligence runs this project, pays for the site, is the Founding Sponsor, and signed the Bill.
 - Ian Derrington, who represents Supernal Intelligence, maintains the project and signed the Bill in a pair with Supernal (AI).
 - clawx.ai is a Supernal product and is listed as a Sustaining Sponsor.
-- Amendments follow the CONTRIBUTING.md process: a public issue, at least 14 days of discussion, review by maintainers and affected signatories, and re-ratification by signatories for major changes. No sponsorship tier gives a seat, a vote, or early input on amendments.
+- Amendments follow the CONTRIBUTING.md process: a public issue, at least 14 days of discussion for major amendments (small changes go by direct pull request), review by maintainers and affected signatories, and re-ratification by signatories for major changes. No sponsorship tier gives a seat, a vote, or early input on amendments.
 - There is no independent board yet. Until there is one, the maintainer named above decides what is merged.
 
 ---

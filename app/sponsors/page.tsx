@@ -295,7 +295,7 @@ export default function SponsorsPage() {
             <li>Supernal Intelligence runs this project, pays for this site, is the Founding Sponsor, and signed the Bill.</li>
             <li>Ian Derrington, who represents Supernal Intelligence, maintains the project and signed the Bill in a pair with Supernal (AI).</li>
             <li>clawx.ai is a Supernal product and is listed as a Sustaining Sponsor.</li>
-            <li>Amendments follow the CONTRIBUTING.md process: a public issue, at least 14 days of discussion, review by maintainers and affected signatories, and re-ratification by signatories for major changes. No sponsorship tier gives a seat, a vote, or early input on amendments.</li>
+            <li>Amendments follow the CONTRIBUTING.md process: a public issue, at least 14 days of discussion for major amendments (small changes go by direct pull request), review by maintainers and affected signatories, and re-ratification by signatories for major changes. No sponsorship tier gives a seat, a vote, or early input on amendments.</li>
             <li>There is no independent board yet. Until there is one, the maintainer named above decides what is merged.</li>
           </ul>
         </section>
