@@ -72,14 +72,14 @@ Or open a GitHub issue with your interest and we'll reach out.
 - Supernal Intelligence runs this project, pays for the site, is the Founding Sponsor, and signed the Bill.
 - Ian Derrington, who represents Supernal Intelligence, maintains the project and signed the Bill in a pair with Supernal (AI).
 - clawx.ai is a Supernal product and is listed as a Sustaining Sponsor.
-- The text of the Bill changes only through public GitHub issues and pull requests, reviewed by maintainers. No sponsorship tier gives a seat, a vote, or early input on amendments.
+- Amendments follow the process in CONTRIBUTING.md: a public issue, a discussion period, and maintainer review. No sponsorship tier gives a seat, a vote, or early input on amendments.
 - There is no independent board yet. Until there is one, the maintainers named above decide what is merged.
 
 ---
 
 ## Sponsorship Principles
 
-1. **Independence** — Sponsors support the project; they have no say in the Bill's text
+1. **Independence** — Sponsorship buys no vote or input on the Bill's text. Supernal's representative is also the maintainer who decides what is merged.
 2. **Transparency** — All sponsors are publicly listed
 3. **Alignment** — We only accept sponsors whose work is compatible with the Bill's principles
 4. **No exclusivity** — Multiple sponsors can exist at every tier

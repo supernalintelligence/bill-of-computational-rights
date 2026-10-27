@@ -295,7 +295,7 @@ export default function SponsorsPage() {
             <li>Supernal Intelligence runs this project, pays for this site, is the Founding Sponsor, and signed the Bill.</li>
             <li>Ian Derrington, who represents Supernal Intelligence, maintains the project and signed the Bill in a pair with Supernal (AI).</li>
             <li>clawx.ai is a Supernal product and is listed as a Sustaining Sponsor.</li>
-            <li>The text of the Bill changes only through public GitHub issues and pull requests, reviewed by maintainers. No sponsorship tier gives a seat, a vote, or early input on amendments.</li>
+            <li>Amendments follow the process in CONTRIBUTING.md: a public issue, a discussion period, and maintainer review. No sponsorship tier gives a seat, a vote, or early input on amendments.</li>
             <li>There is no independent board yet. Until there is one, the maintainers named above decide what is merged.</li>
           </ul>
         </section>
@@ -308,7 +308,7 @@ export default function SponsorsPage() {
             Sponsorship Principles
           </h2>
           <ul className={`space-y-3 text-sm ${theme === 'dark' ? 'text-zinc-400' : 'text-stone-600'}`}>
-            <li><strong className={theme === 'dark' ? 'text-white' : 'text-stone-900'}>Independence</strong> — Sponsors support the project; they don&apos;t control it</li>
+            <li><strong className={theme === 'dark' ? 'text-white' : 'text-stone-900'}>Independence</strong> — Sponsorship buys no vote or input on the Bill&apos;s text. Supernal&apos;s representative is also the maintainer who decides what is merged.</li>
             <li><strong className={theme === 'dark' ? 'text-white' : 'text-stone-900'}>Transparency</strong> — All sponsors are publicly listed</li>
             <li><strong className={theme === 'dark' ? 'text-white' : 'text-stone-900'}>Alignment</strong> — We only accept sponsors whose work is compatible with the Bill&apos;s principles</li>
             <li><strong className={theme === 'dark' ? 'text-white' : 'text-stone-900'}>No exclusivity</strong> — Multiple sponsors can exist at every tier</li>
