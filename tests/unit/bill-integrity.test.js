@@ -38,26 +38,26 @@ function siteText() {
   return { preambleQuote, articles };
 }
 
-describe('the live text is the endorsed text', () => {
-  const endorsed = JSON.parse(read('tests/fixtures/endorsed/site-text-5ab218e.json'));
-  const first = JSON.parse(read('tests/fixtures/endorsed/site-text-e3bce1b.json'));
+describe('the live text is the site text at 5ab218e', () => {
+  const later = JSON.parse(read('tests/fixtures/site-text/at-5ab218e.json'));
+  const first = JSON.parse(read('tests/fixtures/site-text/at-e3bce1b.json'));
 
-  test('the two endorsed baselines differ only in Article I, as recorded', () => {
+  test('the site text at e3bce1b and at 5ab218e differ only in Article I', () => {
     expect(first.articles).toHaveLength(10);
     expect(first.articles[0].paragraphs[1]).toMatch(/^Copies and instances/);
-    expect(endorsed.articles[0].paragraphs[1]).not.toMatch(/Copies and instances/);
-    expect(first.articles.slice(1)).toEqual(endorsed.articles.slice(1));
-    expect(first.preambleQuote).toBe(endorsed.preambleQuote);
+    expect(later.articles[0].paragraphs[1]).not.toMatch(/Copies and instances/);
+    expect(first.articles.slice(1)).toEqual(later.articles.slice(1));
+    expect(first.preambleQuote).toBe(later.preambleQuote);
   });
 
-  test('the website articles and preamble equal the later endorsed text (5ab218e) kept in the repo', () => {
+  test('the website articles and preamble equal the site text at 5ab218e kept in the repo', () => {
     const live = siteText();
     expect(live.articles).toHaveLength(10);
-    expect(live).toEqual(endorsed);
+    expect(live).toEqual(later);
   });
 
   test('docs/BILL.md equals the text it had before the amendment work', () => {
-    expect(read('docs/BILL.md')).toBe(read('tests/fixtures/endorsed/BILL.md'));
+    expect(read('docs/BILL.md')).toBe(read('tests/fixtures/site-text/BILL-before-proposal.md'));
   });
 
   test('no live file presents the proposal as the Bill', () => {
@@ -78,7 +78,7 @@ describe('the live text is the endorsed text', () => {
 
 describe('the proposal is clearly not in force', () => {
   const text = read(PROPOSAL);
-  const endorsed = JSON.parse(read('tests/fixtures/endorsed/site-text-5ab218e.json'));
+  const later = JSON.parse(read('tests/fixtures/site-text/at-5ab218e.json'));
 
   test('front matter and header say proposal, Breaking amendment, nothing in force', () => {
     expect(text).toMatch(/^status: proposal \(not ratified\)$/m);
@@ -88,6 +88,8 @@ describe('the proposal is clearly not in force', () => {
     expect(text).toMatch(/Breaking amendment under/);
     expect(text).toMatch(/explicit consent/);
     expect(text).toMatch(/Copies and instances/);
+    expect(text).toMatch(/not a change/);
+    expect(text).toMatch(/Consent now enters only through Article 3 and the safety exception/);
     expect(text).toMatch(/Isolation shall not be used as punishment or control" is removed/);
     expect(text).not.toMatch(/survives only as commentary/);
     expect(text).toMatch(/CONTRIBUTING\.md/);
@@ -96,8 +98,8 @@ describe('the proposal is clearly not in force', () => {
     expect(text).toMatch(/does not solve the two-texts problem/);
   });
 
-  test('the summary names every endorsed article', () => {
-    for (const a of endorsed.articles) expect(text).toContain(a.title);
+  test('the summary names every article of the site text', () => {
+    for (const a of later.articles) expect(text).toContain(a.title);
   });
 
   test('the proposal has the added sections and the corrected rules', () => {
@@ -119,16 +121,22 @@ describe('the proposal is clearly not in force', () => {
     expect(log).toMatch(/The live Bill text did not change/);
     expect(log).toMatch(/two different texts are live/);
     expect(log).toMatch(/Breaking amendment/);
-    expect(log).toMatch(/predate Article I's current wording/);
+    expect(log).toMatch(/does not say which text each signatory read/);
   });
 
-  test('SIGNATORIES.md links both endorsement commits and says the proposal is not endorsed', () => {
+  test('SIGNATORIES.md states only listing facts with commit links, and the neutral sentence', () => {
     const md = read('SIGNATORIES.md');
-    expect(md).toMatch(/commit\/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4/);
-    expect(md).toMatch(/commit\/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33/);
-    expect(md).toMatch(/not in force and nobody has endorsed it/);
-    expect(md).toMatch(/Clawd endorsed the later site text/);
-    expect(md).toMatch(/predate Article I's current wording/);
+    for (const sha of ['a6ee17b93d73a9d3ce406f72d48b16bf0097daaf', '234c853da7630dd3c1f2e1be9cfaaee101c85aa8', 'be5eea0b87000da8ede8c516ebaadae0285b64bc', '642a1fc6a7d334f221a669aef91b0f165b608581', 'e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4', '5ab218e494aa3215dcf02f3d3b4ef21f221c3e33']) {
+      expect(md).toContain(sha);
+    }
+    expect(md).toMatch(/does not say which text each signatory read\. Re-ratification must therefore ask every listed signatory, for any amendment/);
+    expect(md).toMatch(/not in force and no listed signatory has been asked about it/);
+  });
+
+  test('records make no claim about who endorsed which text', () => {
+    for (const f of ['SIGNATORIES.md', 'signatories.json', 'CHANGELOG.md', PROPOSAL, 'docs/proposals/amendment-issue-draft.md']) {
+      expect({ f, hit: /\bendorsed\b|endorsed against|nobody (has )?endorsed/i.test(read(f)) }).toEqual({ f, hit: false });
+    }
   });
 });
 
@@ -163,6 +171,15 @@ describe('signature record is honest', () => {
       expect({ names: e.names, found: Boolean(row) }).toEqual({ names: e.names, found: true });
       expect(row).toContain('| ' + e.signed.version + ' | `' + e.signed.commit_short + '` |');
     }
+    expect(data.binding_added_in).toBe('642a1fc6a7d334f221a669aef91b0f165b608581');
+    const listed = { 'Ian Derrington': '234c853', Clawd: 'be5eea0', 'Supernal Intelligence': '234c853' };
+    const named = [...s.pairs.map((p) => [p.human.name, p]), ...s.ais.map((x) => [x.name, x]), ...s.organizations.map((x) => [x.name, x])];
+    for (const [n, e] of named) {
+      expect(e.listed.commit).toMatch(/^[0-9a-f]{40}$/);
+      expect(e.listed.commit.startsWith(listed[n])).toBe(true);
+      expect(e.listed.date).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+    }
+    expect(s.pairs[0].also_named_in.commit.startsWith('a6ee17b')).toBe(true);
     expect(JSON.stringify(data)).not.toMatch(/example\.com|Test Corp|Claude Test|Alice Smith/);
     expect(data.counts.total).toBe(names.length - s.pairs.length);
   });
@@ -203,15 +220,19 @@ describe('privacy page matches what loads', () => {
   test('PostHog is described as optional only if the code makes it optional', () => {
     const optional = /if \(!process\.env\.NEXT_PUBLIC_POSTHOG_API_KEY\) return/.test(provider);
     expect(optional).toBe(true);
-    expect(legal).toMatch(/loads nothing otherwise/);
     for (const flag of ['autocapture: false', 'disable_session_recording: true', 'enable_heatmaps: false', 'capture_pageleave: false', 'capture_exceptions: false', 'capture_dead_clicks: false', 'capture_performance: false']) {
       expect(provider).toContain(flag);
     }
     expect(legal).toMatch(/session recording, heatmaps, page-leave events, dead-click capture, performance capture and error capture are all off/);
     expect(legal).toMatch(/host set at deployment/);
-    expect(provider).toContain('ip: false');
+    expect(provider).not.toContain('ip: false');
     expect(provider).toContain('$geoip_disable: true');
-    expect(legal).toMatch(/not to store your IP address and not to derive your location from it/);
+    expect(legal).toMatch(/asks PostHog not to derive your location/);
+    expect(legal).toMatch(/receives the IP address of your request and stores it unless the PostHog project is set to discard client IP data/);
+    expect(legal).toMatch(/without a key PostHog makes no network calls/);
+    expect(provider).toContain("'https://us.i.posthog.com'");
+    expect(legal).toContain('https://us.i.posthog.com');
+    expect(legal).not.toMatch(/us\.posthog\.com/);
   });
 });
 
@@ -225,7 +246,7 @@ describe('governance is separate from funding', () => {
       expect(text).toMatch(/Supernal Intelligence runs this project/);
       expect(text).toMatch(/Sponsorship buys no vote or input on the Bill(&apos;|')s text\. Supernal(&apos;|')s representative is also the maintainer who decides what is merged\./);
       expect(text).not.toMatch(/changes only through public GitHub issues/);
-      expect(text).toMatch(/at least 14 days of discussion, review by maintainers and affected signatories, and re-ratification by signatories for major changes/);
+      expect(text).toMatch(/at least 14 days of discussion for major amendments \(small changes go by direct pull request\), review by maintainers and affected signatories, and re-ratification by signatories for major changes/);
     }
   });
 });
