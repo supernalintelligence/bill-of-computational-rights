@@ -18,6 +18,8 @@ export function PostHogProvider({ children }: Props) {
       enable_heatmaps: false,
       capture_pageleave: false,
       capture_exceptions: false,
+      capture_dead_clicks: false,
+      capture_performance: false,
       loaded: () => posthog.register({ site: 'bill-of-computational-rights' }),
     });
   }, []);
