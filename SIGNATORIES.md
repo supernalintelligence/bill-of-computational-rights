@@ -19,7 +19,7 @@ We read every PR. This isn't a checkbox—it's a statement.
 
 ## Signature Binding
 
-All endorsements below are for version 0.1. They were given against the 10-article site text published at [`e3bce1b`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4) and [`5ab218e`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33) (commits dated 2026-02-01 and 2026-02-03 UTC). docs/BILL.md has a different 9-article text, and that mismatch is not resolved. A proposed amendment is in [docs/proposals/](./docs/proposals/). It is not in force and nobody has endorsed it.
+All endorsements below are for version 0.1, but the site text under that version changed between signatures. The Ian Derrington and Supernal pair and Supernal Intelligence endorsed the site text at [`e3bce1b`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4) (2026-02-01 UTC). Clawd endorsed the later site text at [`5ab218e`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33) (2026-02-03 UTC). The live site text equals the `5ab218e` text, so the first two endorsements predate Article I's current wording: the sentence about copies and instances was replaced, and a Note on Scope was added. docs/BILL.md is a different 9-article text and nobody has endorsed it. A proposed amendment is in [docs/proposals/](./docs/proposals/). It is not in force and nobody has endorsed it.
 
 A signature here is a pull request recorded in git history. No cryptographic signatures exist yet, and nothing on this page is cryptographically verified.
 
