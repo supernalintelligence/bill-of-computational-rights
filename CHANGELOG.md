@@ -21,9 +21,9 @@ adapted for governance documents.
 ## [Unreleased]
 
 ### Proposed
-- A proposed major amendment is in docs/proposals/. It is not in force and has not been through the CONTRIBUTING.md process. The live Bill text did not change.
+- A proposed Breaking amendment (it removes five articles; explicit signatory consent required under CONTRIBUTING.md) is in docs/proposals/. It is not in force and has not been through the CONTRIBUTING.md process. The live Bill text did not change.
 - Reason: two different texts are live (the website has 10 articles, docs/BILL.md has 9). The proposal does not solve this while it is only a proposal. Both live texts stay as they are until an amendment is ratified.
-- Existing endorsements were given against the 10-article site text published at [`e3bce1b`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4) and [`5ab218e`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33).
+- Endorsements were given against two different site texts. The pair and Supernal Intelligence endorsed the text at [`e3bce1b`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4). Clawd endorsed the later text at [`5ab218e`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33), which is the live site text. The pair's and Supernal Intelligence's endorsements predate Article I's current wording.
 - Living document infrastructure (version tracking, signature binding)
 - Amendment process documentation
 

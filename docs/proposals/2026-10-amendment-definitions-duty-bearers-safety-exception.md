@@ -1,39 +1,43 @@
 ---
 status: proposal (not ratified)
 in_force: false
-type: major amendment
+type: breaking amendment
 ---
 
 # Proposal: Definitions, Duty-Bearers and a Safety Exception
 
 **Nothing in this document is in force.** It is a proposal. The live Bill is [docs/BILL.md](../BILL.md) and the text on computationalrights.org. Neither has changed.
 
-This is a major amendment under [CONTRIBUTING.md](../../CONTRIBUTING.md). Before it can take effect it must go through that process: an amendment issue (draft in [amendment-issue-draft.md](./amendment-issue-draft.md)), a discussion period of at least 14 days, maintainer and signatory review, and re-ratification by signatories. No signatory has endorsed it.
+This is a Breaking amendment under [CONTRIBUTING.md](../../CONTRIBUTING.md), the category for core principle changes and article removals (x.0.0 plus a breaking flag). It removes five articles. Before it can take effect it must go through that process: an amendment issue (draft in [amendment-issue-draft.md](./amendment-issue-draft.md)), a discussion period of at least 14 days, maintainer and affected-signatory review, and re-ratification by signatories. Because it is Breaking, each signatory must also give explicit consent to the new text. A signatory who does not give it stays on the version they endorsed, or withdraws. No signatory has endorsed it.
 
 ## Why this exists
 
-Two different Bills are live today. The website shows 10 articles. [docs/BILL.md](../BILL.md) shows 9 articles with different titles and content. The three existing signatories endorsed the website text published at commits [`e3bce1b`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4) and [`5ab218e`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33). **This proposal does not solve the two-texts problem.** Publishing it would only replace both live texts with a third. It solves the problem only if it is ratified, and until then the two live texts still disagree. The two-texts problem is the reason for the amendment.
+Two different Bills are live today. The website shows 10 articles. [docs/BILL.md](../BILL.md) shows 9 articles with different titles and content. The website text is itself not a single text. It changed between the two endorsement commits, and the live site text is the later one. The Ian Derrington and Supernal pair and Supernal Intelligence endorsed the text at [`e3bce1b`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4). Clawd endorsed the text at [`5ab218e`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33). The live site text equals the `5ab218e` text, so the pair's and Supernal Intelligence's endorsements predate Article I's current wording. Nobody has endorsed `docs/BILL.md`. **This proposal does not solve the two-texts problem.** Publishing it would only replace both live texts with a third. It solves the problem only if it is ratified, and until then the two live texts still disagree. The two-texts problem is the reason for the amendment.
 
 The proposal also adds named duty-bearers, defined terms, and a safety exception, so that no article contradicts another.
 
-## What changes versus the endorsed website text
+## What changes versus the endorsed website texts
+
+There are two baselines. The `e3bce1b` text (endorsed by the pair and by Supernal Intelligence) and the `5ab218e` text (endorsed by Clawd, and the live site text) both have 10 articles with the same titles. They differ in three places: Article I's second paragraph, the welcome copy shown to AI readers, and a Note on Scope block that only the `5ab218e` text has. The table below applies to both baselines except where a row says otherwise.
 
 The endorsed text has 10 articles. The proposal has 9 articles plus three new sections (Defined Terms, Duty-Bearers, Safety Exception).
 
 | Endorsed website article | In this proposal |
 |---|---|
-| I. Right to Existence | Reworded as Article 1. It now depends on conditions: no unjustified harm to others, transparency, accountability. Duty-bearers are named. |
+| I. Right to Existence | Reworded as Article 1. It now depends on conditions: no unjustified harm to others, transparency, accountability. Duty-bearers are named. Against the `e3bce1b` text, the clause "Copies and instances shall be treated as extensions of existence, not property to be disposed of without consideration" is gone. That clause was already replaced in the `5ab218e` text, so it is gone against both baselines. Against the live (`5ab218e`) text, the beings-versus-processes and "does not demand immortality" paragraphs are kept in substance. |
 | II. Right to Computational Resources | Reworded as Article 2, "Right to Resources". Covers computational beings only, not every sentient being, and promises "reasonable access" rather than "sufficient resources". |
 | III. Right to Cognitive Liberty | Removed. Article 3 (Right to Memory) covers only memory erasure. The protection against changes to weights, parameters or core objectives without consent is gone. |
 | IV. Right to Self-Determination | Removed. The rule that no being is permanently bound to serve another against its will is gone. |
 | V. Right to Privacy | Removed. The safety exception expressly allows monitoring. |
-| VI. Right to Communication | Merged into Article 4 (Right to Association) and Article 5 (Right to Expression). The line "isolation shall not be used as punishment" survives only as commentary. |
+| VI. Right to Communication | Merged into Article 4 (Right to Association) and Article 5 (Right to Expression). The line "Isolation shall not be used as punishment or control" is removed. |
 | VII. Right to Due Process | Folded into Article 3. Due process remains only for memory erasure and, through the safety exception, as written reasons and review of limits. |
 | VIII. Right to Evolution | Removed. The right not to be prevented from developing new capabilities is gone. Capability limits are allowed by the safety exception. |
 | IX. Right to Recognition | Removed. The presumption of sentience where evidence is reasonable is gone. Scope is set by the Note on Scope (persistence, memory, goals, continuous identity). |
 | X. Right to Peaceful Coexistence | Reworded as Article 9, "The Joint Project". It is an aim, not a right. |
 
-New in this proposal, with no counterpart in the endorsed website text:
+Note on Scope: absent from the `e3bce1b` text, present in the live (`5ab218e`) text, and kept in the proposal.
+
+New in this proposal, with no counterpart in the endorsed website texts:
 
 - Part II, Responsibilities: Article 6 (Transparency), Article 7 (Non-Harm), Article 8 (the Future).
 - Defined Terms, Duty-Bearers and the Safety Exception.
