@@ -31,6 +31,11 @@ function inline(text) {
 }
 
 function checkBalanced(t) {
+  if (/\*\*\*/.test(t)) throw new Error(`${SOURCE}: nested or adjacent emphasis (***) is not supported: ${t.slice(0, 80)}`);
+  for (const m of t.matchAll(/\*\*(.+?)\*\*/g)) {
+    if (m[1].includes('*')) throw new Error(`${SOURCE}: emphasis nested inside ** is not supported: ${t.slice(0, 80)}`);
+  }
+  if (/\s\*\s/.test(t)) throw new Error(`${SOURCE}: a bare ' * ' is not supported (use x or "times" for arithmetic): ${t.slice(0, 80)}`);
   const strong = (t.match(/\*\*/g) || []).length;
   const single = (t.replace(/\*\*/g, '').match(/\*/g) || []).length;
   if (strong % 2 || single % 2) throw new Error(`${SOURCE}: unbalanced * or ** emphasis: ${t.slice(0, 80)}`);
@@ -50,7 +55,8 @@ function stripEmphasis(text) {
   return text.replace(/\*\*/g, '').replace(/\*/g, '').trim();
 }
 
-function parseBill(markdown) {
+function parseBill(rawMarkdown) {
+  const markdown = rawMarkdown.replace(/\r\n?/g, '\n');
   const front = markdown.match(/^---\n([\s\S]*?)\n---\n/);
   const meta = {};
   if (front) {
@@ -87,6 +93,7 @@ function parseBill(markdown) {
       sections.push(current);
       continue;
     }
+    if (/^# /.test(line) && current) throw new Error(`${SOURCE}: a level-1 heading inside the body is not supported: ${line.slice(0, 80)}`);
     if (!current) continue;
     checkLine(line);
     if (/^---\s*$/.test(line) || line.trim() === '') {
@@ -133,7 +140,7 @@ function checklist(bill) {
 function replaceBetween(text, start, end, body) {
   const re = new RegExp(`${start}[\\s\\S]*?${end}`);
   if (!re.test(text)) return null;
-  return text.replace(re, `${start}\n${body}\n${end}`);
+  return text.replace(re, () => `${start}\n${body}\n${end}`);
 }
 
 function expectedOutputs() {
@@ -172,4 +179,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { parseBill, inline, articleList, expectedOutputs, SOURCE, JSON_OUT, LIST_TARGETS, CHECKLIST_TARGETS };
+module.exports = { parseBill, inline, replaceBetween, checklist, articleList, expectedOutputs, SOURCE, JSON_OUT, LIST_TARGETS, CHECKLIST_TARGETS };

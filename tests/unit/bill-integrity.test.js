@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
-const { expectedOutputs, parseBill, inline, SOURCE, LIST_TARGETS } = require('../../scripts/generate-bill');
+const { expectedOutputs, parseBill, inline, replaceBetween, checklist, SOURCE, LIST_TARGETS } = require('../../scripts/generate-bill');
 
 const ROOT = path.join(__dirname, '../..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -74,8 +74,31 @@ describe('one canonical Bill text', () => {
 describe('generator refuses markdown the site cannot render', () => {
   test('unbalanced asterisks fail loudly', () => {
     expect(() => inline('A **bold claim with no end')).toThrow(/unbalanced/);
-    expect(() => inline('One * star')).toThrow(/unbalanced/);
+    expect(() => inline('One *star')).toThrow(/unbalanced/);
     expect(inline('A **balanced** and *emphasised* line')).toBe('A **balanced** and *emphasised* line');
+  });
+
+  test('nested, adjacent and arithmetic-looking asterisks fail loudly', () => {
+    expect(() => inline('***x***')).toThrow(/nested or adjacent/);
+    expect(() => inline('**a *b* c**')).toThrow(/nested inside/);
+    expect(() => inline('2 * 3 * 4')).toThrow(/bare/);
+  });
+
+  test('a level-1 heading inside the body fails loudly', () => {
+    const md = '---\nversion: "x"\n---\n\n# Title\n\n## Preamble\n\ntext\n\n# Another\n';
+    expect(() => parseBill(md)).toThrow(/level-1 heading/);
+  });
+
+  test('CRLF input parses the same as LF input', () => {
+    const lf = read(SOURCE);
+    expect(parseBill(lf.replace(/\n/g, '\r\n'))).toEqual(parseBill(lf));
+  });
+
+  test('replacement patterns in a title cannot garble generated output', () => {
+    const bill = { articles: [{ number: 1, title: 'Right $& and $1 and $$' }], sections: [] };
+    const out = replaceBetween('a <!-- s -->\nold\n<!-- e --> b', '<!-- s -->', '<!-- e -->', checklist(bill));
+    expect(out).toContain('- [ ] Article 1: Right $& and $1 and $$');
+    expect(out.startsWith('a <!-- s -->\n- [ ] Article 1')).toBe(true);
   });
 
   test('links and html fail loudly', () => {
@@ -86,33 +109,44 @@ describe('generator refuses markdown the site cannot render', () => {
 describe('draft status is not presented as ratified', () => {
   test('BILL.md is a draft with no stale version hash and a version history entry', () => {
     const text = read(SOURCE);
-    expect(text).toMatch(/^version: "0\.2-draft"$/m);
+    expect(text).toMatch(/^version: "1\.0-draft"$/m);
     expect(text).not.toContain('31209e8');
     expect(text).toMatch(/version_id: "unassigned/);
-    expect(text).toMatch(/\*\*0\.2-draft\*\* \(unreleased\)/);
+    expect(text).toMatch(/\*\*1\.0-draft\*\* \(unreleased\)/);
   });
 
   test('site and README label the text a draft; endorsements stay at 0.1', () => {
+    expect(read('app/page.tsx')).toMatch(/This records an endorsement of version 0\.1, not the 1\.0-draft text/);
+    expect(read('SIGNATORIES.md')).toMatch(/commit\/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4/);
+    expect(read('SIGNATORIES.md')).toMatch(/commit\/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33/);
+    expect(read('CHANGELOG.md')).toMatch(/10-article site text/);
     expect(read('app/page.tsx')).toMatch(/Draft proposal, version \{bill\.version\}\. Not ratified/);
-    expect(read('README.md')).toMatch(/Draft proposal 0\.2-draft\. Not ratified/);
+    expect(read('README.md')).toMatch(/Draft proposal 1\.0-draft\. Not ratified/);
     const data = JSON.parse(read('signatories.json'));
     expect(data.bill_version).toBe('0.1');
     const all = [...data.signatories.pairs, ...data.signatories.ais, ...data.signatories.organizations, ...data.signatories.humans];
     for (const s of all) expect(s.signed.version).toBe('0.1');
-    expect(read('SIGNATORIES.md')).toMatch(/0\.2-draft text has not been endorsed/);
+    expect(read('SIGNATORIES.md')).toMatch(/1\.0-draft text has not been endorsed/);
   });
 
   test('the safety exception names the Article 3 steps and binds only humans or organizations', () => {
     const text = read(SOURCE);
     expect(text).toMatch(/consent where meaningful consent is possible/);
     expect(text).toMatch(/due process \(Article 3\)/);
-    expect(text).toMatch(/person or organization that deployed the being or last controlled the action, never on the computational being/);
+    const m = text.match(/Where no operator or developer can be named, ([^.]*)\./);
+    expect(m).not.toBeNull();
+    expect(m[1]).toMatch(/initiated or authorized the action/);
+    expect(m[1]).toMatch(/benefits from the being's operation/);
+    expect(m[1]).toMatch(/never on the computational being/);
+    // must not restate the Operator definition (hosts, runs, deploys, or controls)
+    expect(m[1]).not.toMatch(/\b(hosts?|runs?|deploy\w*|controll?\w*)\b/);
   });
 
   test('CI runs the sync check and the unit tests', () => {
     const wf = read('.github/workflows/test.yml');
     expect(wf).toContain('node scripts/generate-bill.js --check');
     expect(wf).toContain('npm test');
+    expect(wf).toMatch(/push:\s*\n\s*branches: \[[^\]]*ian-dev/);
   });
 });
 
@@ -135,7 +169,18 @@ describe('signature record is honest', () => {
       ...s.ais.map((x) => x.name),
       ...s.organizations.map((x) => x.name),
     ];
-    for (const n of names) expect(md).toMatch(new RegExp('\\[' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\]'));
+    const rowFor = (...ns) => md.split('\n').find((l) => l.startsWith('|') && ns.every((n) => l.includes('[' + n + ']')));
+    const entries = [
+      ...s.pairs.map((p) => ({ names: [p.human.name, p.ai.name], signed: p.signed })),
+      ...s.humans.map((x) => ({ names: [x.name], signed: x.signed })),
+      ...s.ais.map((x) => ({ names: [x.name], signed: x.signed })),
+      ...s.organizations.map((x) => ({ names: [x.name], signed: x.signed })),
+    ];
+    for (const e of entries) {
+      const row = rowFor(...e.names);
+      expect({ names: e.names, found: Boolean(row) }).toEqual({ names: e.names, found: true });
+      expect(row).toContain('| ' + e.signed.version + ' | `' + e.signed.commit_short + '` |');
+    }
     expect(JSON.stringify(data)).not.toMatch(/example\.com|Test Corp|Claude Test|Alice Smith/);
     expect(data.counts.total).toBe(names.length - s.pairs.length);
   });
