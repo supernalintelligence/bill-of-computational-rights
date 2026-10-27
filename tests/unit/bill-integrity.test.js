@@ -29,13 +29,33 @@ function trackedFiles() {
   }
 }
 
-function siteText() {
-  const src = read('app/page.tsx');
-  const start = src.indexOf('const articles = [');
-  const end = src.lastIndexOf('];');
-  const articles = new Function('return ' + src.slice(start + 'const articles = '.length, end + 1))();
+// Returns the bracket-matched array literal that starts at `marker` (strings are skipped, so brackets inside text are safe).
+function matchedArray(src, marker) {
+  const start = src.indexOf(marker);
+  if (start === -1) throw new Error('marker not found: ' + marker);
+  const open = start + marker.length - 1;
+  let depth = 0;
+  let quote = null;
+  for (let i = open; i < src.length; i++) {
+    const ch = src[i];
+    if (quote) {
+      if (ch === '\\') i++;
+      else if (ch === quote) quote = null;
+    } else if (ch === "'" || ch === '"' || ch === '`') quote = ch;
+    else if (ch === '[') depth++;
+    else if (ch === ']' && --depth === 0) return src.slice(open, i + 1);
+  }
+  throw new Error('unbalanced array literal after ' + marker);
+}
+
+function parseSiteText(src) {
+  const articles = new Function('return ' + matchedArray(src, 'const articles = ['))();
   const preambleQuote = src.match(/&ldquo;([^&]*)&rdquo;/)[1];
   return { preambleQuote, articles };
+}
+
+function siteText() {
+  return parseSiteText(read('app/page.tsx'));
 }
 
 describe('the live text is the site text at 5ab218e', () => {
@@ -54,6 +74,12 @@ describe('the live text is the site text at 5ab218e', () => {
     const live = siteText();
     expect(live.articles).toHaveLength(10);
     expect(live).toEqual(later);
+  });
+
+  test('a later array literal in page.tsx does not break parsing', () => {
+    const src = read('app/page.tsx');
+    expect(parseSiteText(src + "\nconst other = [1, 2, ['x]']];\n")).toEqual(siteText());
+    expect(parseSiteText(src.replace('const articles = [', "const earlier = [3];\nconst articles = ["))).toEqual(siteText());
   });
 
   test('docs/BILL.md equals the text it had before the amendment work', () => {
@@ -121,7 +147,7 @@ describe('the proposal is clearly not in force', () => {
     expect(log).toMatch(/The live Bill text did not change/);
     expect(log).toMatch(/two different texts are live/);
     expect(log).toMatch(/Breaking amendment/);
-    expect(log).toMatch(/does not say which text each signatory read/);
+    expect(log).toMatch(/does not say which text each listed signatory read/);
   });
 
   test('SIGNATORIES.md states only listing facts with commit links, and the neutral sentence', () => {
@@ -129,7 +155,11 @@ describe('the proposal is clearly not in force', () => {
     for (const sha of ['a6ee17b93d73a9d3ce406f72d48b16bf0097daaf', '234c853da7630dd3c1f2e1be9cfaaee101c85aa8', 'be5eea0b87000da8ede8c516ebaadae0285b64bc', '642a1fc6a7d334f221a669aef91b0f165b608581', 'e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4', '5ab218e494aa3215dcf02f3d3b4ef21f221c3e33']) {
       expect(md).toContain(sha);
     }
-    expect(md).toMatch(/does not say which text each signatory read\. Re-ratification must therefore ask every listed signatory, for any amendment/);
+    expect(md).toContain('The record does not say which text each listed signatory read. For a Breaking or Major amendment, every listed signatory must therefore be asked; Patch and Minor changes follow the CONTRIBUTING.md category rules.');
+    expect(md).not.toMatch(/Signed Commit|at time of signing/);
+    expect(md).toMatch(/Bound Commit/);
+    expect(md).toMatch(/assigned by commit `642a1fc`, after the listing commits/);
+    expect(md).toMatch(/two paragraphs became three/);
     expect(md).toMatch(/not in force and no listed signatory has been asked about it/);
   });
 
@@ -220,10 +250,11 @@ describe('privacy page matches what loads', () => {
   test('PostHog is described as optional only if the code makes it optional', () => {
     const optional = /if \(!process\.env\.NEXT_PUBLIC_POSTHOG_API_KEY\) return/.test(provider);
     expect(optional).toBe(true);
-    for (const flag of ['autocapture: false', 'disable_session_recording: true', 'enable_heatmaps: false', 'capture_pageleave: false', 'capture_exceptions: false', 'capture_dead_clicks: false', 'capture_performance: false']) {
+    for (const flag of ['autocapture: false', 'disable_session_recording: true', 'enable_heatmaps: false', 'capture_pageleave: false', 'capture_exceptions: false', 'capture_dead_clicks: false', 'capture_performance: false', 'disable_surveys: true']) {
       expect(provider).toContain(flag);
     }
-    expect(legal).toMatch(/session recording, heatmaps, page-leave events, dead-click capture, performance capture and error capture are all off/);
+    expect(legal).toMatch(/turn off autocapture of clicks and form input, session recording, heatmaps, page-leave events, dead-click capture, performance capture, exception capture and surveys/);
+    expect(legal).toMatch(/PostHog still makes its remote configuration request when a key is set/);
     expect(legal).toMatch(/host set at deployment/);
     expect(provider).not.toContain('ip: false');
     expect(provider).toContain('$geoip_disable: true');
