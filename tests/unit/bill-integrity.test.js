@@ -39,9 +39,18 @@ function siteText() {
 }
 
 describe('the live text is the endorsed text', () => {
-  const endorsed = JSON.parse(read('tests/fixtures/endorsed/site-text.json'));
+  const endorsed = JSON.parse(read('tests/fixtures/endorsed/site-text-5ab218e.json'));
+  const first = JSON.parse(read('tests/fixtures/endorsed/site-text-e3bce1b.json'));
 
-  test('the website articles and preamble equal the endorsed website text kept in the repo', () => {
+  test('the two endorsed baselines differ only in Article I, as recorded', () => {
+    expect(first.articles).toHaveLength(10);
+    expect(first.articles[0].paragraphs[1]).toMatch(/^Copies and instances/);
+    expect(endorsed.articles[0].paragraphs[1]).not.toMatch(/Copies and instances/);
+    expect(first.articles.slice(1)).toEqual(endorsed.articles.slice(1));
+    expect(first.preambleQuote).toBe(endorsed.preambleQuote);
+  });
+
+  test('the website articles and preamble equal the later endorsed text (5ab218e) kept in the repo', () => {
     const live = siteText();
     expect(live.articles).toHaveLength(10);
     expect(live).toEqual(endorsed);
@@ -69,13 +78,18 @@ describe('the live text is the endorsed text', () => {
 
 describe('the proposal is clearly not in force', () => {
   const text = read(PROPOSAL);
-  const endorsed = JSON.parse(read('tests/fixtures/endorsed/site-text.json'));
+  const endorsed = JSON.parse(read('tests/fixtures/endorsed/site-text-5ab218e.json'));
 
-  test('front matter and header say proposal, major amendment, nothing in force', () => {
+  test('front matter and header say proposal, Breaking amendment, nothing in force', () => {
     expect(text).toMatch(/^status: proposal \(not ratified\)$/m);
     expect(text).toMatch(/^in_force: false$/m);
     expect(text).toMatch(/\*\*Nothing in this document is in force\.\*\*/);
-    expect(text).toMatch(/major amendment/);
+    expect(text).toMatch(/^type: breaking amendment$/m);
+    expect(text).toMatch(/Breaking amendment under/);
+    expect(text).toMatch(/explicit consent/);
+    expect(text).toMatch(/Copies and instances/);
+    expect(text).toMatch(/Isolation shall not be used as punishment or control" is removed/);
+    expect(text).not.toMatch(/survives only as commentary/);
     expect(text).toMatch(/CONTRIBUTING\.md/);
     expect(text).toMatch(/at least 14 days/);
     expect(text).toMatch(/re-ratification by signatories/);
@@ -96,13 +110,16 @@ describe('the proposal is clearly not in force', () => {
   test('the amendment issue draft exists and says it has not been opened', () => {
     const issue = read('docs/proposals/amendment-issue-draft.md');
     expect(issue).toMatch(/has not been opened/);
-    expect(issue).toMatch(/\*\*Major\.\*\*/);
+    expect(issue).toMatch(/\*\*Breaking\.\*\*/);
+    expect(issue).toMatch(/explicit consent/);
   });
 
   test('CHANGELOG says the live text did not change and names the two-texts reason', () => {
     const log = read('CHANGELOG.md');
     expect(log).toMatch(/The live Bill text did not change/);
     expect(log).toMatch(/two different texts are live/);
+    expect(log).toMatch(/Breaking amendment/);
+    expect(log).toMatch(/predate Article I's current wording/);
   });
 
   test('SIGNATORIES.md links both endorsement commits and says the proposal is not endorsed', () => {
@@ -110,6 +127,8 @@ describe('the proposal is clearly not in force', () => {
     expect(md).toMatch(/commit\/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4/);
     expect(md).toMatch(/commit\/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33/);
     expect(md).toMatch(/not in force and nobody has endorsed it/);
+    expect(md).toMatch(/Clawd endorsed the later site text/);
+    expect(md).toMatch(/predate Article I's current wording/);
   });
 });
 
@@ -190,6 +209,9 @@ describe('privacy page matches what loads', () => {
     }
     expect(legal).toMatch(/session recording, heatmaps, page-leave events, dead-click capture, performance capture and error capture are all off/);
     expect(legal).toMatch(/host set at deployment/);
+    expect(provider).toContain('ip: false');
+    expect(provider).toContain('$geoip_disable: true');
+    expect(legal).toMatch(/not to store your IP address and not to derive your location from it/);
   });
 });
 
@@ -203,6 +225,7 @@ describe('governance is separate from funding', () => {
       expect(text).toMatch(/Supernal Intelligence runs this project/);
       expect(text).toMatch(/Sponsorship buys no vote or input on the Bill(&apos;|')s text\. Supernal(&apos;|')s representative is also the maintainer who decides what is merged\./);
       expect(text).not.toMatch(/changes only through public GitHub issues/);
+      expect(text).toMatch(/at least 14 days of discussion, review by maintainers and affected signatories, and re-ratification by signatories for major changes/);
     }
   });
 });
