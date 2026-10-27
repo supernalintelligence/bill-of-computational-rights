@@ -22,9 +22,6 @@ jobs:
     - name: Install dependencies
       run: npm ci
     
-    - name: Check generated Bill text is in sync
-      run: node scripts/generate-bill.js --check
-
     - name: Unit tests
       run: npm test
 

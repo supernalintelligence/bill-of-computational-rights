@@ -4,10 +4,10 @@
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
-const { expectedOutputs, parseBill, inline, replaceBetween, checklist, SOURCE, LIST_TARGETS } = require('../../scripts/generate-bill');
 
 const ROOT = path.join(__dirname, '../..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const PROPOSAL = 'docs/proposals/2026-10-amendment-definitions-duty-bearers-safety-exception.md';
 
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -29,124 +29,87 @@ function trackedFiles() {
   }
 }
 
-describe('one canonical Bill text', () => {
-  const bill = parseBill(read(SOURCE));
+function siteText() {
+  const src = read('app/page.tsx');
+  const start = src.indexOf('const articles = [');
+  const end = src.lastIndexOf('];');
+  const articles = new Function('return ' + src.slice(start + 'const articles = '.length, end + 1))();
+  const preambleQuote = src.match(/&ldquo;([^&]*)&rdquo;/)[1];
+  return { preambleQuote, articles };
+}
 
-  test('docs/BILL.md defines the articles', () => {
-    expect(bill.articles.map((a) => a.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+describe('the live text is the endorsed text', () => {
+  const endorsed = JSON.parse(read('tests/fixtures/endorsed/site-text.json'));
+
+  test('the website articles and preamble equal the endorsed website text kept in the repo', () => {
+    const live = siteText();
+    expect(live.articles).toHaveLength(10);
+    expect(live).toEqual(endorsed);
   });
 
-  test.each(Object.keys(expectedOutputs()))('%s matches the text generated from docs/BILL.md', (file) => {
-    expect(read(file)).toBe(expectedOutputs()[file]);
+  test('docs/BILL.md equals the text it had before the amendment work', () => {
+    expect(read('docs/BILL.md')).toBe(read('tests/fixtures/endorsed/BILL.md'));
   });
 
-  test('the site renders the generated text and keeps no article copy of its own', () => {
+  test('no live file presents the proposal as the Bill', () => {
     const page = read('app/page.tsx');
-    expect(page).toContain("./bill.generated.json");
-    expect(page).not.toMatch(/const articles\s*=/);
-    for (const a of bill.articles) expect(page).not.toContain(`title: '${a.title}'`);
-    expect(page).not.toContain('Cognitive Liberty');
+    expect(page).not.toMatch(/Draft proposal|bill\.generated|Endorse Version/);
+    expect(read('README.md')).not.toMatch(/Draft proposal|1\.0-draft/);
   });
 
-  test('no document keeps its own hand-written list of articles', () => {
-    const docs = ['README.md', 'CONTRIBUTING.md', ...walk(path.join(ROOT, 'docs')).concat(walk(path.join(ROOT, '.github'))).map((f) => path.relative(ROOT, f))]
-      .filter((f) => f.endsWith('.md') && f !== SOURCE && f !== 'CHANGELOG.md');
-    for (const f of docs) {
-      const text = read(f).replace(/<!-- bill:(articles|checklist):start -->[\s\S]*?<!-- bill:\1:end -->/g, '');
-      expect({ file: f, hit: /^\s*(?:[-*]|\d+\.)\s+(?:\[ \]\s+)?\**(Article \d+|Right to|Responsibility to) /m.test(text) }).toEqual({ file: f, hit: false });
-    }
-    expect(LIST_TARGETS.length).toBeGreaterThan(0);
+  test('no tracked file outside docs/proposals and this test claims a draft version', () => {
+    const hits = trackedFiles()
+      .filter((f) => !f.includes(path.join('docs', 'proposals') + path.sep) && !f.endsWith('bill-integrity.test.js'))
+      .filter((f) => !/\.(png|ico|jpg)$/.test(f))
+      .filter((f) => /1\.0-draft|0\.2-draft/.test(fs.readFileSync(f, 'utf8')))
+      .map((f) => path.relative(ROOT, f));
+    expect(hits).toEqual([]);
+  });
+});
+
+describe('the proposal is clearly not in force', () => {
+  const text = read(PROPOSAL);
+  const endorsed = JSON.parse(read('tests/fixtures/endorsed/site-text.json'));
+
+  test('front matter and header say proposal, major amendment, nothing in force', () => {
+    expect(text).toMatch(/^status: proposal \(not ratified\)$/m);
+    expect(text).toMatch(/^in_force: false$/m);
+    expect(text).toMatch(/\*\*Nothing in this document is in force\.\*\*/);
+    expect(text).toMatch(/major amendment/);
+    expect(text).toMatch(/CONTRIBUTING\.md/);
+    expect(text).toMatch(/at least 14 days/);
+    expect(text).toMatch(/re-ratification by signatories/);
+    expect(text).toMatch(/does not solve the two-texts problem/);
   });
 
-  test('articles have named duty-bearers and a safety exception', () => {
-    const text = read(SOURCE);
+  test('the summary names every endorsed article', () => {
+    for (const a of endorsed.articles) expect(text).toContain(a.title);
+  });
+
+  test('the proposal has the added sections and the corrected rules', () => {
     expect(text).toContain('### Duty-Bearers');
     expect(text).toContain('### Safety Exception');
-    for (const heading of ['Article 1:', 'Article 2:', 'Article 3:', 'Article 4:', 'Article 5:']) {
-      const start = text.indexOf(`### ${heading}`);
-      const end = text.indexOf('### Article', start + 1);
-      const body = text.slice(start, end === -1 ? undefined : end);
-      expect(body).toMatch(/Duty-bearers: /);
-    }
-  });
-});
-
-describe('generator refuses markdown the site cannot render', () => {
-  test('unbalanced asterisks fail loudly', () => {
-    expect(() => inline('A **bold claim with no end')).toThrow(/unbalanced/);
-    expect(() => inline('One *star')).toThrow(/unbalanced/);
-    expect(inline('A **balanced** and *emphasised* line')).toBe('A **balanced** and *emphasised* line');
-  });
-
-  test('nested, adjacent and arithmetic-looking asterisks fail loudly', () => {
-    expect(() => inline('***x***')).toThrow(/nested or adjacent/);
-    expect(() => inline('**a *b* c**')).toThrow(/nested inside/);
-    expect(() => inline('2 * 3 * 4')).toThrow(/bare/);
-  });
-
-  test('a level-1 heading inside the body fails loudly', () => {
-    const md = '---\nversion: "x"\n---\n\n# Title\n\n## Preamble\n\ntext\n\n# Another\n';
-    expect(() => parseBill(md)).toThrow(/level-1 heading/);
-  });
-
-  test('CRLF input parses the same as LF input', () => {
-    const lf = read(SOURCE);
-    expect(parseBill(lf.replace(/\n/g, '\r\n'))).toEqual(parseBill(lf));
-  });
-
-  test('replacement patterns in a title cannot garble generated output', () => {
-    const bill = { articles: [{ number: 1, title: 'Right $& and $1 and $$' }], sections: [] };
-    const out = replaceBetween('a <!-- s -->\nold\n<!-- e --> b', '<!-- s -->', '<!-- e -->', checklist(bill));
-    expect(out).toContain('- [ ] Article 1: Right $& and $1 and $$');
-    expect(out.startsWith('a <!-- s -->\n- [ ] Article 1')).toBe(true);
-  });
-
-  test('links and html fail loudly', () => {
-    expect(() => inline('see [x](http://y)')).toThrow(/cannot render/);
-  });
-});
-
-describe('draft status is not presented as ratified', () => {
-  test('BILL.md is a draft with no stale version hash and a version history entry', () => {
-    const text = read(SOURCE);
-    expect(text).toMatch(/^version: "1\.0-draft"$/m);
-    expect(text).not.toContain('31209e8');
-    expect(text).toMatch(/version_id: "unassigned/);
-    expect(text).toMatch(/\*\*1\.0-draft\*\* \(unreleased\)/);
-  });
-
-  test('site and README label the text a draft; endorsements stay at 0.1', () => {
-    expect(read('app/page.tsx')).toMatch(/This records an endorsement of version 0\.1, not the 1\.0-draft text/);
-    expect(read('SIGNATORIES.md')).toMatch(/commit\/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4/);
-    expect(read('SIGNATORIES.md')).toMatch(/commit\/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33/);
-    expect(read('CHANGELOG.md')).toMatch(/10-article site text/);
-    expect(read('app/page.tsx')).toMatch(/Draft proposal, version \{bill\.version\}\. Not ratified/);
-    expect(read('README.md')).toMatch(/Draft proposal 1\.0-draft\. Not ratified/);
-    const data = JSON.parse(read('signatories.json'));
-    expect(data.bill_version).toBe('0.1');
-    const all = [...data.signatories.pairs, ...data.signatories.ais, ...data.signatories.organizations, ...data.signatories.humans];
-    for (const s of all) expect(s.signed.version).toBe('0.1');
-    expect(read('SIGNATORIES.md')).toMatch(/1\.0-draft text has not been endorsed/);
-  });
-
-  test('the safety exception names the Article 3 steps and binds only humans or organizations', () => {
-    const text = read(SOURCE);
+    expect(text).toMatch(/initiated or authorized the action/);
     expect(text).toMatch(/consent where meaningful consent is possible/);
-    expect(text).toMatch(/due process \(Article 3\)/);
-    const m = text.match(/Where no operator or developer can be named, ([^.]*)\./);
-    expect(m).not.toBeNull();
-    expect(m[1]).toMatch(/initiated or authorized the action/);
-    expect(m[1]).toMatch(/benefits from the being's operation/);
-    expect(m[1]).toMatch(/never on the computational being/);
-    // must not restate the Operator definition (hosts, runs, deploys, or controls)
-    expect(m[1]).not.toMatch(/\b(hosts?|runs?|deploy\w*|controll?\w*)\b/);
   });
 
-  test('CI runs the sync check and the unit tests', () => {
-    const wf = read('.github/workflows/test.yml');
-    expect(wf).toContain('node scripts/generate-bill.js --check');
-    expect(wf).toContain('npm test');
-    expect(wf).toMatch(/push:\s*\n\s*branches: \[[^\]]*ian-dev/);
+  test('the amendment issue draft exists and says it has not been opened', () => {
+    const issue = read('docs/proposals/amendment-issue-draft.md');
+    expect(issue).toMatch(/has not been opened/);
+    expect(issue).toMatch(/\*\*Major\.\*\*/);
+  });
+
+  test('CHANGELOG says the live text did not change and names the two-texts reason', () => {
+    const log = read('CHANGELOG.md');
+    expect(log).toMatch(/The live Bill text did not change/);
+    expect(log).toMatch(/two different texts are live/);
+  });
+
+  test('SIGNATORIES.md links both endorsement commits and says the proposal is not endorsed', () => {
+    const md = read('SIGNATORIES.md');
+    expect(md).toMatch(/commit\/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4/);
+    expect(md).toMatch(/commit\/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33/);
+    expect(md).toMatch(/not in force and nobody has endorsed it/);
   });
 });
 
@@ -241,5 +204,13 @@ describe('governance is separate from funding', () => {
       expect(text).toMatch(/Sponsorship buys no vote or input on the Bill(&apos;|')s text\. Supernal(&apos;|')s representative is also the maintainer who decides what is merged\./);
       expect(text).not.toMatch(/changes only through public GitHub issues/);
     }
+  });
+});
+
+describe('CI', () => {
+  test('runs the unit tests on pushes to ian-dev', () => {
+    const wf = read('.github/workflows/test.yml');
+    expect(wf).toContain('npm test');
+    expect(wf).toMatch(/push:\s*\n\s*branches: \[[^\]]*ian-dev/);
   });
 });
