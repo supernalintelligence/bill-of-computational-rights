@@ -65,7 +65,7 @@ export default function LegalPage() {
               <strong className={headingClass}>Vercel Analytics.</strong> This site loads Vercel Analytics to count page views and record the page, referrer, country, browser and device type. It sets no cookies and does not follow you across sites.
             </p>
             <p>
-              <strong className={headingClass}>PostHog.</strong> When the site is deployed with a PostHog key (it loads nothing otherwise), PostHog records page views and sends them to PostHog (us.posthog.com). Autocapture of clicks and form input is off. PostHog stores an anonymous identifier in your browser (local storage or a cookie) so repeat visits can be counted.
+              <strong className={headingClass}>PostHog.</strong> When the site is deployed with a PostHog key (it loads nothing otherwise), PostHog records page views and sends them to the PostHog host set at deployment (us.posthog.com by default). Autocapture of clicks and form input, session recording, heatmaps, page-leave events and error capture are all off. PostHog stores an anonymous identifier in your browser (local storage or a cookie) so repeat visits can be counted.
             </p>
             <p>
               <strong className={headingClass}>Your browser.</strong> The site saves your theme, view and audience choices in your browser&apos;s local storage. They are not sent to us.

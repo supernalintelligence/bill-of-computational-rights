@@ -14,6 +14,10 @@ export function PostHogProvider({ children }: Props) {
       api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.posthog.com',
       capture_pageview: true,
       autocapture: false,
+      disable_session_recording: true,
+      enable_heatmaps: false,
+      capture_pageleave: false,
+      capture_exceptions: false,
       loaded: () => posthog.register({ site: 'bill-of-computational-rights' }),
     });
   }, []);
