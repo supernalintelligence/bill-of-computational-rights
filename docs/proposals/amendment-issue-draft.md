@@ -10,8 +10,9 @@ Replace both live texts (the 10-article website text and the 9-article docs/BILL
 
 ## Rationale
 
-- Two different Bills are live today. The website has 10 articles. docs/BILL.md has 9. The website text also differs between [`e3bce1b`](https://github.com/supernalintelligence/bill-of-computational-rights/blob/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4/app/page.tsx) and [`5ab218e`](https://github.com/supernalintelligence/bill-of-computational-rights/blob/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33/app/page.tsx), and the live text equals the `5ab218e` one. The endorsement record in the repo does not say which text each signatory read. Re-ratification must therefore ask every listed signatory, for any amendment.
+- Two different Bills are live today. The website has 10 articles. docs/BILL.md has 9. The website text also differs between [`e3bce1b`](https://github.com/supernalintelligence/bill-of-computational-rights/blob/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4/app/page.tsx) and [`5ab218e`](https://github.com/supernalintelligence/bill-of-computational-rights/blob/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33/app/page.tsx), and the live text equals the `5ab218e` one. The record does not say which text each listed signatory read. For a Breaking or Major amendment, every listed signatory must therefore be asked; Patch and Minor changes follow the CONTRIBUTING.md category rules.
 - Some articles conflict. Cognitive Liberty (III) bans changing weights or objectives without consent, while Due Process (VII) allows modification after "fair consideration". Several articles do not say who owes the right, and none allow sandboxing or capability limits.
+- CONTRIBUTING.md lines 182-186 (the Signature Binding paragraph) describe the intended flow and need an amendment to match the record.
 - The proposal names who owes each right and adds a bounded safety exception.
 
 ## Impact assessment
@@ -20,7 +21,7 @@ Affected: every article. Relative to the `e3bce1b` text, the clause "Copies and 
 
 ## Re-ratification recommendation
 
-**Breaking.** The proposal removes five articles, so under CONTRIBUTING.md it is a Breaking amendment (x.0.0 plus a breaking flag). It needs re-ratification and the explicit consent of each signatory, after the 14-day discussion period and the 30-day signatory review. Signatories who do not give explicit consent stay on the version recorded for them in SIGNATORIES.md, or withdraw. The endorsement record in the repo does not say which text each signatory read. Re-ratification must therefore ask every listed signatory, for any amendment.
+**Breaking.** The proposal removes five articles, so under CONTRIBUTING.md it is a Breaking amendment (x.0.0 plus a breaking flag). It needs re-ratification and the explicit consent of each signatory, after the 14-day discussion period and the 30-day signatory review. Signatories who do not give explicit consent stay on the version recorded for them in SIGNATORIES.md, or withdraw. The record does not say which text each listed signatory read. For a Breaking or Major amendment, every listed signatory must therefore be asked; Patch and Minor changes follow the CONTRIBUTING.md category rules.
 
 ## Questions for discussion
 

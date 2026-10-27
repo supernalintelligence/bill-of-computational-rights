@@ -1,7 +1,7 @@
 {
   "version": "0.1",
   "bill_version": "0.1",
-  "record_note": "Facts from git history. 'listed' is the commit that added the entry to SIGNATORIES.md. 'signed' is the version and commit binding that commit 642a1fc added later (2026-02-03T17:02:19Z). The record does not say which text each signatory read. Re-ratification must therefore ask every listed signatory, for any amendment.",
+  "record_note": "Facts from git history. 'listed' is the commit that added the entry to SIGNATORIES.md. 'signed' is the version and commit binding that commit 642a1fc added later (2026-02-03T17:02:19Z). The record does not say which text each listed signatory read. For a Breaking or Major amendment, every listed signatory must therefore be asked; Patch and Minor changes follow the CONTRIBUTING.md category rules.",
   "binding_added_in": "642a1fc6a7d334f221a669aef91b0f165b608581",
   "verification": "Entries mirror SIGNATORIES.md. Each is tied to a git commit in this repository. No cryptographic signatures exist yet.",
   "signatories": {
