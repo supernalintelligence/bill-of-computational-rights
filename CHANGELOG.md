@@ -21,15 +21,11 @@ adapted for governance documents.
 ## [Unreleased]
 
 ### Proposed
-- Version 1.0-draft is a proposed major amendment (see Version History in docs/BILL.md). It is not ratified.
-- Existing endorsements were given against the 10-article site text published at [`e3bce1b`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4) and [`5ab218e`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33), not against the 1.0-draft text. The draft has not been endorsed.
+- A proposed major amendment is in docs/proposals/. It is not in force and has not been through the CONTRIBUTING.md process. The live Bill text did not change.
+- Reason: two different texts are live (the website has 10 articles, docs/BILL.md has 9). The proposal does not solve this while it is only a proposal. Both live texts stay as they are until an amendment is ratified.
+- Existing endorsements were given against the 10-article site text published at [`e3bce1b`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4) and [`5ab218e`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33).
 - Living document infrastructure (version tracking, signature binding)
 - Amendment process documentation
-
-### Changed
-- docs/BILL.md is the only source of the Bill text. The site and article lists are generated from it (`node scripts/generate-bill.js`).
-- Added defined terms, named duty-bearers and a safety exception to docs/BILL.md. No new rights. This is a major change under CONTRIBUTING.md and needs the amendment process before release.
-
 
 ---
 

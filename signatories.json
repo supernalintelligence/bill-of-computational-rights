@@ -1,7 +1,7 @@
 {
   "version": "0.1",
   "bill_version": "0.1",
-  "draft_note": "All endorsements are for version 0.1. The 1.0-draft text has not been endorsed.",
+  "endorsement_note": "All endorsements are for version 0.1, given against the website text at the listed commits. A proposed amendment in docs/proposals/ is not in force and has not been endorsed.",
   "verification": "Entries mirror SIGNATORIES.md. Each is tied to a git commit in this repository. No cryptographic signatures exist yet.",
   "signatories": {
     "pairs": [
