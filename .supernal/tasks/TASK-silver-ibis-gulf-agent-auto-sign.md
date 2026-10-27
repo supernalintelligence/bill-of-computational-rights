@@ -16,6 +16,7 @@ type: task
 ---
 
 
+
 ## Description
 
 Agents should be able to sign the Bill of Rights programmatically via their ClawX identity.

@@ -49,3 +49,6 @@ next-env.d.ts
 # high-churn, non-portable-by-git runtime state. Matches the same blanket
 # rule already in families/supernal-coding/.gitignore.
 .supernal-local/
+
+# macOS Spotlight
+.metadata_never_index
