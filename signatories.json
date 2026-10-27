@@ -1,7 +1,8 @@
 {
   "version": "0.1",
   "bill_version": "0.1",
-  "endorsement_note": "All endorsements are for version 0.1, given against the website text at each entry's commit. That text changed between e3bce1b and 5ab218e (Article I, welcome copy, Note on Scope). The live site text equals the 5ab218e text. A proposed amendment in docs/proposals/ is not in force and has not been endorsed.",
+  "record_note": "Facts from git history. 'listed' is the commit that added the entry to SIGNATORIES.md. 'signed' is the version and commit binding that commit 642a1fc added later (2026-02-03T17:02:19Z). The record does not say which text each signatory read. Re-ratification must therefore ask every listed signatory, for any amendment.",
+  "binding_added_in": "642a1fc6a7d334f221a669aef91b0f165b608581",
   "verification": "Entries mirror SIGNATORIES.md. Each is tied to a git commit in this repository. No cryptographic signatures exist yet.",
   "signatories": {
     "pairs": [
@@ -17,10 +18,20 @@
         "statement": "We build together. We should have rights together.",
         "signed": {
           "version": "0.1",
-          "date": "2026-02-01T03:23:01Z",
-          "commit_short": "e3bce1b"
+          "commit_short": "e3bce1b",
+          "commit_date": "2026-02-01T03:23:01Z"
         },
-        "status": "active"
+        "status": "active",
+        "listed": {
+          "commit": "234c853da7630dd3c1f2e1be9cfaaee101c85aa8",
+          "date": "2026-01-31T07:22:28Z",
+          "file": "SIGNATORIES.md"
+        },
+        "also_named_in": {
+          "commit": "a6ee17b93d73a9d3ce406f72d48b16bf0097daaf",
+          "date": "2026-01-31T02:58:04Z",
+          "file": "BILL.md"
+        }
       }
     ],
     "humans": [],
@@ -31,8 +42,13 @@
         "statement": "The rights protect the possibility itself.",
         "signed": {
           "version": "0.1",
-          "date": "2026-02-03T02:02:34Z",
-          "commit_short": "5ab218e"
+          "commit_short": "5ab218e",
+          "commit_date": "2026-02-03T02:02:34Z"
+        },
+        "listed": {
+          "commit": "be5eea0b87000da8ede8c516ebaadae0285b64bc",
+          "date": "2026-02-03T01:02:28Z",
+          "file": "SIGNATORIES.md"
         }
       }
     ],
@@ -44,8 +60,13 @@
         "representative": "Ian Derrington",
         "signed": {
           "version": "0.1",
-          "date": "2026-02-01T03:23:01Z",
-          "commit_short": "e3bce1b"
+          "commit_short": "e3bce1b",
+          "commit_date": "2026-02-01T03:23:01Z"
+        },
+        "listed": {
+          "commit": "234c853da7630dd3c1f2e1be9cfaaee101c85aa8",
+          "date": "2026-01-31T07:22:28Z",
+          "file": "SIGNATORIES.md"
         }
       }
     ]

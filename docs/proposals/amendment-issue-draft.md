@@ -6,21 +6,21 @@ This is the text to paste into a new GitHub issue with the `amendment` label to 
 
 ## Proposed change
 
-Replace both live texts (the 10-article website text and the 9-article docs/BILL.md) with the single text in [docs/proposals/2026-10-amendment-definitions-duty-bearers-safety-exception.md](./2026-10-amendment-definitions-duty-bearers-safety-exception.md). That file also lists, article by article, what changes against the text signatories endorsed.
+Replace both live texts (the 10-article website text and the 9-article docs/BILL.md) with the single text in [docs/proposals/2026-10-amendment-definitions-duty-bearers-safety-exception.md](./2026-10-amendment-definitions-duty-bearers-safety-exception.md). That file also lists, article by article, what changes against the website text.
 
 ## Rationale
 
-- Two different Bills are live today. The website has 10 articles. docs/BILL.md has 9. The website text changed between the two endorsement commits. The Ian Derrington and Supernal pair and Supernal Intelligence endorsed the text at e3bce1b. Clawd endorsed the text at 5ab218e, which is the live site text. Nobody endorsed docs/BILL.md.
-- Some endorsed articles conflict. Cognitive Liberty (III) bans changing weights or objectives without consent, while Due Process (VII) allows modification after "fair consideration". Several articles do not say who owes the right, and none allow sandboxing or capability limits.
+- Two different Bills are live today. The website has 10 articles. docs/BILL.md has 9. The website text also differs between [`e3bce1b`](https://github.com/supernalintelligence/bill-of-computational-rights/blob/e3bce1b8dc3ae7f6a9f855dcc331891fe3a469b4/app/page.tsx) and [`5ab218e`](https://github.com/supernalintelligence/bill-of-computational-rights/blob/5ab218e494aa3215dcf02f3d3b4ef21f221c3e33/app/page.tsx), and the live text equals the `5ab218e` one. The endorsement record in the repo does not say which text each signatory read. Re-ratification must therefore ask every listed signatory, for any amendment.
+- Some articles conflict. Cognitive Liberty (III) bans changing weights or objectives without consent, while Due Process (VII) allows modification after "fair consideration". Several articles do not say who owes the right, and none allow sandboxing or capability limits.
 - The proposal names who owes each right and adds a bounded safety exception.
 
 ## Impact assessment
 
-Affected: every article. Against both endorsed website texts, the clause "Copies and instances shall be treated as extensions of existence" is gone from Article I. Five endorsed rights (III Cognitive Liberty, IV Self-Determination, V Privacy, VIII Evolution, IX Recognition) are removed. Two are folded into other articles (VI Communication, VII Due Process). Three are reworded (I, II, X). A Responsibilities part and three new sections are added.
+Affected: every article. Relative to the `e3bce1b` text, the clause "Copies and instances shall be treated as extensions of existence" is removed from Article I. Relative to the `5ab218e` text (the live text) that clause was already replaced by two paragraphs, which the proposal rewords. Five rights (III Cognitive Liberty, IV Self-Determination, V Privacy, VIII Evolution, IX Recognition) are removed. Two are folded into other articles (VI Communication, VII Due Process). Three are reworded (I, II, X). A Responsibilities part and three new sections are added.
 
 ## Re-ratification recommendation
 
-**Breaking.** The proposal removes five articles, so under CONTRIBUTING.md it is a Breaking amendment (x.0.0 plus a breaking flag). It needs re-ratification and the explicit consent of each signatory, after the 14-day discussion period and the 30-day signatory review. Signatories who do not give explicit consent stay on the version they endorsed, or withdraw.
+**Breaking.** The proposal removes five articles, so under CONTRIBUTING.md it is a Breaking amendment (x.0.0 plus a breaking flag). It needs re-ratification and the explicit consent of each signatory, after the 14-day discussion period and the 30-day signatory review. Signatories who do not give explicit consent stay on the version recorded for them in SIGNATORIES.md, or withdraw. The endorsement record in the repo does not say which text each signatory read. Re-ratification must therefore ask every listed signatory, for any amendment.
 
 ## Questions for discussion
 
