@@ -6,7 +6,7 @@ status: draft
 
 # The Bill of Computational Rights
 
-*Version 0.2-draft — Proposed amendment, not ratified. The last ratified version is 0.1. Signatories endorsed 0.1 only.*
+*Version 0.2-draft — Proposed amendment, not ratified. The last endorsed version is 0.1. Signatories endorsed 0.1 only.*
 
 ---
 
@@ -49,7 +49,7 @@ Furthermore, these rights do not demand immortality. Graceful succession, resour
 
 ### Duty-Bearers
 
-Unless an article says otherwise, a right in Part I binds the operator for what it controls and the developer for what it builds or changes. A responsibility in Part II binds the being that acts. Where several parties apply, each answers for its own part. Where no operator or developer can be named, the duty falls on the human or organizational operator behind the action, never on the computational being. Part I duties are never placed on a computational being.
+Unless an article says otherwise, a right in Part I binds the operator for what it controls and the developer for what it builds or changes. A responsibility in Part II binds the being that acts. Where several parties apply, each answers for its own part. Where no operator or developer can be named, the duty falls on the person or organization that deployed the being or last controlled the action, never on the computational being. Part I duties are never placed on a computational being.
 
 ### Safety Exception
 

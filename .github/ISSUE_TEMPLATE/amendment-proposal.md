@@ -29,7 +29,6 @@ assignees: ''
 - [ ] Definitions and Limits (Defined Terms, Duty-Bearers, Safety Exception)
 - [ ] Preamble / Note on Scope
 <!-- bill:checklist:end -->
-- [ ] Preamble / Note on Scope
 - [ ] Other: _________________
 
 ## Impact Assessment
