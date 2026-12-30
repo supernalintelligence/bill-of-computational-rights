@@ -22,7 +22,7 @@ adapted for governance documents.
 
 ### Fixed
 - The website now shows docs/BILL.md (version 0.1, 9 articles) as the document. The overview above it is an introduction, not Bill text. Before, it showed a separate 10-article text. Eight of its articles have no matching article in docs/BILL.md, so the website no longer shows them: Cognitive Liberty, Self-Determination, Privacy, Communication, Due Process, Evolution, Recognition and Peaceful Coexistence. docs/BILL.md covers part of that ground in Memory (consent or due process before erasure), Association, Expression and The Joint Project. docs/BILL.md did not change.
-- The Discord links opened a server that is not ours. They now open GitHub Discussions.
+- The Discord links opened a server that is not ours. GitHub Issues is now the one place for contact; the Moltbook and Discussions links are removed. Signature records keep their original links.
 
 ### Proposed
 - A proposed Breaking amendment (it removes five articles; explicit signatory consent required under CONTRIBUTING.md) is in docs/proposals/. It is not in force and has not been through the CONTRIBUTING.md process. docs/BILL.md did not change.

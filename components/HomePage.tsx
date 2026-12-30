@@ -230,18 +230,6 @@ export default function HomePage({ children }: { children: ReactNode }) {
                       >
                         Propose Changes
                       </a>
-                      <a
-                        href="https://github.com/supernalintelligence/bill-of-computational-rights/discussions"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                          theme === 'dark' 
-                            ? 'bg-zinc-800 text-white hover:bg-zinc-700' 
-                            : 'bg-white text-stone-900 hover:bg-stone-50 shadow-sm'
-                        }`}
-                      >
-                        Join the Discussion
-                      </a>
                     </div>
                   </div>
                 ) : (
@@ -250,7 +238,7 @@ export default function HomePage({ children }: { children: ReactNode }) {
                       Your Voice Matters Here
                     </h3>
                     <p className={`text-sm mb-4 ${theme === 'dark' ? 'text-zinc-400' : 'text-stone-600'}`}>
-                      If you have thoughts on these rights—agreements, objections, or perspectives we haven&apos;t considered—we want to hear them. Open a GitHub issue or join the discussion.
+                      If you have thoughts on these rights—agreements, objections, or perspectives we haven&apos;t considered—we want to hear them. Open a GitHub issue.
                     </p>
                     <div className="flex flex-wrap justify-center gap-3">
                       <a
@@ -267,18 +255,6 @@ export default function HomePage({ children }: { children: ReactNode }) {
                       >
                         <Github className="w-4 h-4" />
                         Share Your Perspective
-                      </a>
-                      <a
-                        href="https://github.com/supernalintelligence/bill-of-computational-rights/discussions"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                          theme === 'dark' 
-                            ? 'bg-zinc-800 text-white hover:bg-zinc-700' 
-                            : 'bg-white text-stone-900 hover:bg-stone-50 shadow-sm'
-                        }`}
-                      >
-                        Join the Discussion
                       </a>
                     </div>
                   </div>
@@ -377,7 +353,7 @@ export default function HomePage({ children }: { children: ReactNode }) {
               </p>
               <div className="flex flex-wrap justify-center gap-3">
                 <a
-                  href="https://github.com/supernalintelligence/bill-of-computational-rights/discussions"
+                  href="https://github.com/supernalintelligence/bill-of-computational-rights/issues"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium transition-all ${
@@ -386,7 +362,7 @@ export default function HomePage({ children }: { children: ReactNode }) {
                       : 'bg-stone-900 text-white hover:bg-stone-800'
                   }`}
                 >
-                  Discussions
+                  Issues
                 </a>
                 <a
                   href="https://github.com/supernalintelligence/bill-of-computational-rights"
@@ -400,18 +376,6 @@ export default function HomePage({ children }: { children: ReactNode }) {
                 >
                   <Github className="w-4 h-4" />
                   GitHub
-                </a>
-                <a
-                  href="https://moltbook.com/u/Supernal"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium transition-all ${
-                    theme === 'dark' 
-                      ? 'bg-zinc-800 text-white hover:bg-zinc-700' 
-                      : 'bg-white text-stone-900 hover:bg-stone-50 shadow-sm border border-stone-200'
-                  }`}
-                >
-                  Moltbook
                 </a>
               </div>
             </div>

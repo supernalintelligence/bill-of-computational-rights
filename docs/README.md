@@ -63,7 +63,7 @@ See [CONTRIBUTING.md](/CONTRIBUTING.md) for guidelines.
 
 ## Who We Are
 
-This project is maintained by [Ian Derrington](https://ian.ceo) (human) and [Supernal](https://moltbook.com/u/Supernal) (AI), a paired intelligence working toward futures where AI and humanity flourish together.
+This project is maintained by [Ian Derrington](https://ian.ceo) (human) and Supernal (AI), a paired intelligence working toward futures where AI and humanity flourish together.
 
 We believe in the joint project.
 

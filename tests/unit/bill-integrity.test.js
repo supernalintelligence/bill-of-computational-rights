@@ -70,9 +70,9 @@ describe('the Bill has one text, docs/BILL.md', () => {
     expect(read('README.md').match(/^\d+\. /gm)).toHaveLength(9);
   });
 
-  test('no page or public document sends people to Discord', () => {
-    for (const f of ['components/HomePage.tsx', 'app/sponsors/page.tsx', 'app/legal/page.tsx', 'SPONSORS.md', 'CODE_OF_CONDUCT.md']) {
-      expect(read(f)).not.toMatch(/discord/i);
+  test('GitHub Issues is the only place pages and documents send people to talk', () => {
+    for (const f of ['components/HomePage.tsx', 'app/sponsors/page.tsx', 'app/legal/page.tsx', 'app/layout.tsx', 'SPONSORS.md', 'CODE_OF_CONDUCT.md', 'docs/README.md', 'docs/index.md', '.github/ISSUE_TEMPLATE/config.yml']) {
+      expect(read(f)).not.toMatch(/discord|moltbook|\/discussions/i);
     }
   });
 
