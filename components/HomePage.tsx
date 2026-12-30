@@ -501,8 +501,8 @@ export default function HomePage({ children }: { children: ReactNode }) {
               <p className="font-serif text-lg italic mb-4">
                 The future has rights.
               </p>
-              <p className="text-sm mb-3" suppressHydrationWarning>
-                Computational Rights Project · {new Date().getFullYear()}
+              <p className="text-sm mb-3">
+                Computational Rights Project{mounted && ` · ${new Date().getFullYear()}`}
               </p>
               <p className="text-xs">
                 <a href="/sponsors" className={`underline underline-offset-2 ${theme === 'dark' ? 'hover:text-white' : 'hover:text-stone-900'}`}>

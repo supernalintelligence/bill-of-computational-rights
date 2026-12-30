@@ -1,6 +1,6 @@
 # Text of the amendment issue
 
-This text was opened as [issue 12](https://github.com/supernalintelligence/bill-of-computational-rights/issues/12) on 2026-10-27, which started the CONTRIBUTING.md process.
+This text was opened as [issue 12](https://github.com/supernalintelligence/bill-of-computational-rights/issues/12) on 2026-10-27, which started the discussion.
 
 **Title:** Amendment: unify the two live texts, add definitions, duty-bearers and a safety exception
 

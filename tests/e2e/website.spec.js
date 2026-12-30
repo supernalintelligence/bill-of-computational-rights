@@ -35,18 +35,7 @@ test.describe('Bill of Computational Rights Website', () => {
   });
 
   test('signatories section displays correctly', async ({ page }) => {
-    // Look for signatures section
-    const signatoriesSection = page.getByRole('link', { name: 'View Signatories' });
-    
-    if (await signatoriesSection.count() > 0) {
-      await expect(signatoriesSection).toBeVisible();
-      
-      // Check that some signatures are displayed
-      const signatureItems = page.locator('[data-testid="signature"]').or(page.locator('.signature'));
-      if (await signatureItems.count() > 0) {
-        await expect(signatureItems.first()).toBeVisible();
-      }
-    }
+    await expect(page.getByRole('link', { name: 'View Signatories' })).toBeVisible();
   });
 
   test('responsive design works on mobile', async ({ page }) => {
