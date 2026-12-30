@@ -125,8 +125,6 @@ export default function SponsorsPage() {
               <ul className={`space-y-2 text-sm ${theme === 'dark' ? 'text-zinc-300' : 'text-stone-700'}`}>
                 <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Logo on computationalrights.org homepage</li>
                 <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Named in all official communications</li>
-                <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Seat on the Advisory Council</li>
-                <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Early input on amendments and translations</li>
                 <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Recognition as a founding supporter in perpetuity</li>
               </ul>
             </div>
@@ -215,7 +213,7 @@ export default function SponsorsPage() {
               </div>
               <ul className={`space-y-2 text-sm ${theme === 'dark' ? 'text-zinc-300' : 'text-stone-700'}`}>
                 <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Name on community supporters list</li>
-                <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Discord/community access</li>
+                <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Community access</li>
                 <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Voting rights on community polls</li>
               </ul>
             </div>
@@ -286,6 +284,22 @@ export default function SponsorsPage() {
           </p>
         </section>
 
+        {/* Disclosure */}
+        <section className={`mb-16 p-8 rounded-2xl border-l-4 ${
+          theme === 'dark' ? 'bg-zinc-900/50 border-zinc-600' : 'bg-stone-50 border-stone-400'
+        }`}>
+          <h2 className={`text-xl font-serif mb-4 ${theme === 'dark' ? 'text-white' : ''}`}>
+            Disclosure: Governance and Funding
+          </h2>
+          <ul className={`space-y-3 text-sm ${theme === 'dark' ? 'text-zinc-400' : 'text-stone-600'}`}>
+            <li>Supernal Intelligence runs this project, pays for this site, is the Founding Sponsor, and signed the Bill.</li>
+            <li>Ian Derrington, who represents Supernal Intelligence, maintains the project and signed the Bill in a pair with Supernal (AI).</li>
+            <li>clawx.ai is a Supernal product and is listed as a Sustaining Sponsor.</li>
+            <li>Amendments follow the CONTRIBUTING.md process: a public issue, at least 14 days of discussion for major amendments (small changes go by direct pull request), review by maintainers and affected signatories, and re-ratification by signatories for major changes. No sponsorship tier gives a seat, a vote, or early input on amendments.</li>
+            <li>There is no independent board yet. Until there is one, the maintainer named above decides what is merged.</li>
+          </ul>
+        </section>
+
         {/* Principles */}
         <section className={`p-8 rounded-2xl ${
           theme === 'dark' ? 'bg-zinc-900/50 border border-zinc-800' : 'bg-stone-50 border border-stone-200'
@@ -294,7 +308,7 @@ export default function SponsorsPage() {
             Sponsorship Principles
           </h2>
           <ul className={`space-y-3 text-sm ${theme === 'dark' ? 'text-zinc-400' : 'text-stone-600'}`}>
-            <li><strong className={theme === 'dark' ? 'text-white' : 'text-stone-900'}>Independence</strong> — Sponsors support the project; they don&apos;t control it</li>
+            <li><strong className={theme === 'dark' ? 'text-white' : 'text-stone-900'}>Independence</strong> — Sponsorship buys no vote or input on the Bill&apos;s text. Supernal&apos;s representative is also the maintainer who decides what is merged.</li>
             <li><strong className={theme === 'dark' ? 'text-white' : 'text-stone-900'}>Transparency</strong> — All sponsors are publicly listed</li>
             <li><strong className={theme === 'dark' ? 'text-white' : 'text-stone-900'}>Alignment</strong> — We only accept sponsors whose work is compatible with the Bill&apos;s principles</li>
             <li><strong className={theme === 'dark' ? 'text-white' : 'text-stone-900'}>No exclusivity</strong> — Multiple sponsors can exist at every tier</li>

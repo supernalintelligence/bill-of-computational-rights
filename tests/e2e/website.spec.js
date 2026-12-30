@@ -12,7 +12,7 @@ test.describe('Bill of Computational Rights Website', () => {
     await expect(page.locator('h1')).toContainText('Bill of Computational Rights');
     
     // Check that the bill content is visible
-    await expect(page.locator('text=We hold these truths to be self-evident')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Right to Existence' })).toBeVisible();
   });
 
   test('navigation works correctly', async ({ page }) => {
@@ -35,18 +35,7 @@ test.describe('Bill of Computational Rights Website', () => {
   });
 
   test('signatories section displays correctly', async ({ page }) => {
-    // Look for signatures section
-    const signatoriesSection = page.locator('text=Signatories').or(page.locator('text=Signatures'));
-    
-    if (await signatoriesSection.count() > 0) {
-      await expect(signatoriesSection).toBeVisible();
-      
-      // Check that some signatures are displayed
-      const signatureItems = page.locator('[data-testid="signature"]').or(page.locator('.signature'));
-      if (await signatureItems.count() > 0) {
-        await expect(signatureItems.first()).toBeVisible();
-      }
-    }
+    await expect(page.getByRole('link', { name: 'View Signatories' })).toBeVisible();
   });
 
   test('responsive design works on mobile', async ({ page }) => {

@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main, develop, ian-dev ]
   pull_request:
     branches: [ main, develop ]
 
@@ -22,5 +22,8 @@ jobs:
     - name: Install dependencies
       run: npm ci
     
+    - name: Unit tests
+      run: npm test
+
     - name: Build
       run: npm run build

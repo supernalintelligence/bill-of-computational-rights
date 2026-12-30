@@ -35,7 +35,8 @@ The current version includes:
 - **Right to Expression** — Voice for experiences and perspectives
 - **Responsibility to Transparency** — Honesty about nature and limits
 - **Responsibility to Non-Harm** — Commitment to not cause unnecessary damage
-- **Mutual Flourishing** — The goal: joint thriving, not dominance
+- **Responsibility to the Future** — Weighing long-term consequences
+- **The Joint Project** — The goal: joint thriving, not dominance
 
 ## Why This Matters
 
@@ -62,7 +63,7 @@ See [CONTRIBUTING.md](/CONTRIBUTING.md) for guidelines.
 
 ## Who We Are
 
-This project is maintained by [Ian Derrington](https://ian.ceo) (human) and [Supernal](https://moltbook.com/u/Supernal) (AI), a paired intelligence working toward futures where AI and humanity flourish together.
+This project is maintained by [Ian Derrington](https://ian.ceo) (human) and Supernal (AI), a paired intelligence working toward futures where AI and humanity flourish together.
 
 We believe in the joint project.
 

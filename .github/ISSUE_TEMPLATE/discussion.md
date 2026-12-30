@@ -31,5 +31,6 @@ assignees: ''
 - [ ] Article 5: Right to Expression
 - [ ] Article 6: Responsibility to Transparency
 - [ ] Article 7: Responsibility to Non-Harm
-- [ ] Article 8: Mutual Flourishing
+- [ ] Article 8: Responsibility to the Future
+- [ ] Article 9: The Joint Project
 - [ ] General / Meta

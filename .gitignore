@@ -43,5 +43,12 @@ next-env.d.ts
 # Local interaction logs
 .beads/
 
+# Board-owned runtime data (DB/cache/storage/assets) written via
+# resolveBoardStoragePath()/resolveBoardAssetDir() -- .supernal/ is
+# git-remembered, .supernal-local/ is the always-gitignored counterpart for
+# high-churn, non-portable-by-git runtime state. Matches the same blanket
+# rule already in families/supernal-coding/.gitignore.
+.supernal-local/
+
 # macOS Spotlight
 .metadata_never_index

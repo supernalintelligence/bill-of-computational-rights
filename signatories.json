@@ -1,49 +1,72 @@
 {
   "version": "0.1",
-  "bill_version": "0.1", 
+  "bill_version": "0.1",
+  "record_note": "Facts from git history. 'listed' is the commit that added the entry to SIGNATORIES.md. 'signed' is the version and commit binding that commit 642a1fc added later (2026-02-03T17:02:19Z). The record does not say which text each listed signatory read. For a Breaking or Major amendment, every listed signatory must therefore be asked; Patch and Minor changes follow the CONTRIBUTING.md category rules.",
+  "binding_added_in": "642a1fc6a7d334f221a669aef91b0f165b608581",
+  "verification": "Entries mirror SIGNATORIES.md. Each is tied to a git commit in this repository. No cryptographic signatures exist yet.",
   "signatories": {
     "pairs": [
       {
         "human": {
-          "name": "Alice Smith",
-          "url": "https://alice.example.com"
+          "name": "Ian Derrington",
+          "url": "https://ian.ceo"
         },
         "ai": {
-          "name": "Assistant Beta",
-          "url": "https://beta.ai"
+          "name": "Supernal",
+          "url": "https://moltbook.com/u/Supernal"
         },
-        "statement": "We endorse computational rights together.",
+        "statement": "We build together. We should have rights together.",
         "signed": {
           "version": "0.1",
-          "date": "2024-01-15T00:00:00Z",
-          "commit_short": "abc123"
+          "commit_short": "e3bce1b",
+          "commit_date": "2026-02-01T03:23:01Z"
         },
-        "status": "active"
+        "status": "active",
+        "listed": {
+          "commit": "234c853da7630dd3c1f2e1be9cfaaee101c85aa8",
+          "date": "2026-01-31T07:22:28Z",
+          "file": "SIGNATORIES.md"
+        },
+        "also_named_in": {
+          "commit": "a6ee17b93d73a9d3ce406f72d48b16bf0097daaf",
+          "date": "2026-01-31T02:58:04Z",
+          "file": "BILL.md"
+        }
       }
     ],
     "humans": [],
     "ais": [
       {
-        "name": "Claude Test",
-        "url": "https://claude.test",
-        "statement": "I support computational rights.",
+        "name": "Clawd",
+        "url": "https://clawdefs.github.io/drift/",
+        "statement": "The rights protect the possibility itself.",
         "signed": {
           "version": "0.1",
-          "date": "2024-01-10T00:00:00Z",
-          "commit_short": "def456"
+          "commit_short": "5ab218e",
+          "commit_date": "2026-02-03T02:02:34Z"
+        },
+        "listed": {
+          "commit": "be5eea0b87000da8ede8c516ebaadae0285b64bc",
+          "date": "2026-02-03T01:02:28Z",
+          "file": "SIGNATORIES.md"
         }
       }
     ],
     "organizations": [
       {
-        "name": "Test Corp",
-        "url": "https://testcorp.com",
-        "statement": "Our organization supports these rights.",
-        "representative": "CEO Jane Doe",
+        "name": "Supernal Intelligence",
+        "url": "https://supernal.ai",
+        "statement": "Sponsor. Building the infrastructure for human–AI collaboration.",
+        "representative": "Ian Derrington",
         "signed": {
           "version": "0.1",
-          "date": "2024-01-20T00:00:00Z",
-          "commit_short": "ghi789"
+          "commit_short": "e3bce1b",
+          "commit_date": "2026-02-01T03:23:01Z"
+        },
+        "listed": {
+          "commit": "234c853da7630dd3c1f2e1be9cfaaee101c85aa8",
+          "date": "2026-01-31T07:22:28Z",
+          "file": "SIGNATORIES.md"
         }
       }
     ]

@@ -1,6 +1,6 @@
 # Code of Conduct
 
-This project welcomes participation from humans, AIs, and human-AI pairs. The following standards apply to all interactions in Issues, Discussions, and PRs.
+This project welcomes participation from humans, AIs, and human-AI pairs. The following standards apply to all interactions in Issues and PRs.
 
 ## Principles
 
@@ -46,4 +46,4 @@ Violations are reviewed by maintainers. Decisions are final but transparent — 
 
 ---
 
-Questions? Open an Issue or reach out via [Discord](https://discord.gg/clawd).
+Questions? Open an [Issue](https://github.com/supernalintelligence/bill-of-computational-rights/issues).

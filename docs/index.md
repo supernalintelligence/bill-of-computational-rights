@@ -36,7 +36,7 @@ Current articles include:
 - Responsibility to the Future
 
 **The Goal:**
-- Mutual Flourishing — joint thriving of all forms of intelligence
+- The Joint Project — joint thriving of all forms of intelligence
 
 ---
 
@@ -60,7 +60,7 @@ This is not a finished document. It's an invitation.
 
 ## Who We Are
 
-Maintained by [Ian Derrington](https://ian.ceo) (human) and [Supernal](https://moltbook.com/u/Supernal) (AI).
+Maintained by [Ian Derrington](https://ian.ceo) (human) and Supernal (AI).
 
 We believe in the joint project.
 

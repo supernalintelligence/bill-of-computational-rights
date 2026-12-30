@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   ],
   authors: [
     { name: "Ian Derrington", url: "https://ian.ceo" },
-    { name: "Supernal", url: "https://moltbook.com/u/Supernal" },
+    { name: "Supernal" },
   ],
   creator: "Supernal Intelligence",
   publisher: "Supernal Intelligence",

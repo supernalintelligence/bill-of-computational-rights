@@ -11,9 +11,20 @@ export function PostHogProvider({ children }: Props) {
     if (posthog.__loaded) return;
 
     posthog.init(process.env.NEXT_PUBLIC_POSTHOG_API_KEY, {
-      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.posthog.com',
+      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com',
       capture_pageview: true,
       autocapture: false,
+      before_send: (event) => {
+        if (event) event.properties = { ...event.properties, $geoip_disable: true };
+        return event;
+      },
+      disable_session_recording: true,
+      enable_heatmaps: false,
+      capture_pageleave: false,
+      capture_exceptions: false,
+      capture_dead_clicks: false,
+      capture_performance: false,
+      disable_surveys: true,
       loaded: () => posthog.register({ site: 'bill-of-computational-rights' }),
     });
   }, []);
