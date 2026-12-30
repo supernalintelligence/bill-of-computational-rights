@@ -44,7 +44,7 @@ export default function HomePage({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${themeClasses[theme]}`}>
+    <div className={`min-h-screen transition-colors duration-300 ${themeClasses[theme]} ${mounted ? '' : 'invisible'}`}>
       {/* Header Controls */}
       <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-opacity-80">
         <div className={`${theme === 'dark' ? 'bg-zinc-950/80' : theme === 'sepia' ? 'bg-amber-50/80' : 'bg-stone-50/80'}`}>
