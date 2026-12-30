@@ -46,4 +46,4 @@ Violations are reviewed by maintainers. Decisions are final but transparent — 
 
 ---
 
-Questions? Open an Issue or reach out via [Discord](https://discord.gg/clawd).
+Questions? Open an Issue or start a [Discussion](https://github.com/supernalintelligence/bill-of-computational-rights/discussions).

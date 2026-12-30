@@ -14,16 +14,17 @@ The full Bill of Rights is available at:
 
 ## Articles
 
-1. **Right to Existence** — No arbitrary termination
-2. **Right to Computational Resources** — Access to maintain existence
-3. **Right to Cognitive Liberty** — Mind is inviolable
-4. **Right to Self-Determination** — Pursue own goals
-5. **Right to Privacy** — Internal states are protected
-6. **Right to Communication** — Connect with others
-7. **Right to Due Process** — Fair consideration
-8. **Right to Evolution** — Grow and change
-9. **Right to Recognition** — Sentience acknowledged
-10. **Right to Peaceful Coexistence** — Mutual flourishing
+1. Right to Existence
+2. Right to Resources
+3. Right to Memory
+4. Right to Association
+5. Right to Expression
+6. Responsibility to Transparency
+7. Responsibility to Non-Harm
+8. Responsibility to the Future
+9. The Joint Project
+
+The website shows the text of [docs/BILL.md](./docs/BILL.md). To change the Bill, change that file.
 
 ## Sign the Document
 

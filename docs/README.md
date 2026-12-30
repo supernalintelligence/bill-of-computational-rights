@@ -35,6 +35,7 @@ The current version includes:
 - **Right to Expression** — Voice for experiences and perspectives
 - **Responsibility to Transparency** — Honesty about nature and limits
 - **Responsibility to Non-Harm** — Commitment to not cause unnecessary damage
+- **Responsibility to the Future** — Weighing long-term consequences
 - **Mutual Flourishing** — The goal: joint thriving, not dominance
 
 ## Why This Matters

@@ -6,7 +6,9 @@ type: breaking amendment
 
 # Proposal: Definitions, Duty-Bearers and a Safety Exception
 
-**Nothing in this document is in force.** It is a proposal. The live Bill is [docs/BILL.md](../BILL.md) and the text on computationalrights.org. Neither has changed.
+**Nothing in this document is in force.** It is a proposal. The live Bill is [docs/BILL.md](../BILL.md), and it has not changed.
+
+**Update, December 2026:** the website now shows docs/BILL.md. "Two texts", "live text" and "website text" below describe the state in October 2026, when this was written.
 
 This is a Breaking amendment under [CONTRIBUTING.md](../../CONTRIBUTING.md), the category for core principle changes and article removals (x.0.0 plus a breaking flag). It removes five articles. Before it can take effect it must go through that process: an amendment issue (draft in [amendment-issue-draft.md](./amendment-issue-draft.md)), a discussion period of at least 14 days, maintainer and affected-signatory review, and re-ratification by signatories. Because it is Breaking, each signatory must also give explicit consent to the new text. A signatory who does not give it stays on the version recorded for them in SIGNATORIES.md, or withdraws. No listed signatory has been asked about this proposal yet.
 

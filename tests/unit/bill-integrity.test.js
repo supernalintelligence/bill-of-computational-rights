@@ -7,6 +7,7 @@ const { execSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '../..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const articles = () => [...read('docs/BILL.md').matchAll(/^### Article (\d+): (.+)$/gm)].map((m) => [m[1], m[2]]);
 const PROPOSAL = 'docs/proposals/2026-10-amendment-definitions-duty-bearers-safety-exception.md';
 
 function walk(dir, out = []) {
@@ -29,36 +30,7 @@ function trackedFiles() {
   }
 }
 
-// Returns the bracket-matched array literal that starts at `marker` (strings are skipped, so brackets inside text are safe).
-function matchedArray(src, marker) {
-  const start = src.indexOf(marker);
-  if (start === -1) throw new Error('marker not found: ' + marker);
-  const open = start + marker.length - 1;
-  let depth = 0;
-  let quote = null;
-  for (let i = open; i < src.length; i++) {
-    const ch = src[i];
-    if (quote) {
-      if (ch === '\\') i++;
-      else if (ch === quote) quote = null;
-    } else if (ch === "'" || ch === '"' || ch === '`') quote = ch;
-    else if (ch === '[') depth++;
-    else if (ch === ']' && --depth === 0) return src.slice(open, i + 1);
-  }
-  throw new Error('unbalanced array literal after ' + marker);
-}
-
-function parseSiteText(src) {
-  const articles = new Function('return ' + matchedArray(src, 'const articles = ['))();
-  const preambleQuote = src.match(/&ldquo;([^&]*)&rdquo;/)[1];
-  return { preambleQuote, articles };
-}
-
-function siteText() {
-  return parseSiteText(read('app/page.tsx'));
-}
-
-describe('the live text is the site text at 5ab218e', () => {
+describe('the Bill has one text, docs/BILL.md', () => {
   const later = JSON.parse(read('tests/fixtures/site-text/at-5ab218e.json'));
   const first = JSON.parse(read('tests/fixtures/site-text/at-e3bce1b.json'));
 
@@ -70,16 +42,35 @@ describe('the live text is the site text at 5ab218e', () => {
     expect(first.preambleQuote).toBe(later.preambleQuote);
   });
 
-  test('the website articles and preamble equal the site text at 5ab218e kept in the repo', () => {
-    const live = siteText();
-    expect(live.articles).toHaveLength(10);
-    expect(live).toEqual(later);
+  test('the website holds no article text of its own', () => {
+    expect(read('app/page.tsx')).toContain('{billMarkdown()}');
+    const page = read('components/HomePage.tsx');
+    expect(page).toContain('{children}');
+    for (const [, title] of articles()) expect(page).not.toContain(title);
+    for (const a of later.articles) expect(page).not.toContain(a.title);
   });
 
-  test('a later array literal in page.tsx does not break parsing', () => {
-    const src = read('app/page.tsx');
-    expect(parseSiteText(src + "\nconst other = [1, 2, ['x]']];\n")).toEqual(siteText());
-    expect(parseSiteText(src.replace('const articles = [', "const earlier = [3];\nconst articles = ["))).toEqual(siteText());
+  test('billMarkdown() is docs/BILL.md without front matter and title', () => {
+    const { billMarkdown, repoLink } = require('../../lib/bill');
+    expect(read('docs/BILL.md').endsWith(billMarkdown() + '\n')).toBe(true);
+    expect(billMarkdown()).toMatch(/^\*Version 0\.1/);
+    expect(repoLink('/SIGNATORIES.md')).toMatch(/^https:\/\/github\.com\/.*\/blob\/main\/SIGNATORIES\.md$/);
+    expect(() => repoLink('SIGNATORIES.md')).toThrow(/repository root/);
+  });
+
+  test('every hand-written article list matches docs/BILL.md', () => {
+    expect(articles()).toHaveLength(9);
+    for (const [n, title] of articles()) {
+      expect(read('README.md')).toContain(`\n${n}. ${title}\n`);
+      for (const f of ['amendment-proposal', 'discussion']) {
+        expect(read(`.github/ISSUE_TEMPLATE/${f}.md`)).toContain(`- [ ] Article ${n}: ${title}\n`);
+      }
+    }
+    expect(read('README.md').match(/^\d+\. /gm)).toHaveLength(9);
+  });
+
+  test('no page or document links to the OpenClaw Discord server', () => {
+    for (const f of ['components/HomePage.tsx', 'CODE_OF_CONDUCT.md']) expect(read(f)).not.toMatch(/discord/i);
   });
 
   test('docs/BILL.md equals the text it had before the amendment work', () => {
@@ -87,7 +78,7 @@ describe('the live text is the site text at 5ab218e', () => {
   });
 
   test('no live file presents the proposal as the Bill', () => {
-    const page = read('app/page.tsx');
+    const page = read('app/page.tsx') + read('components/HomePage.tsx');
     expect(page).not.toMatch(/Draft proposal|bill\.generated|Endorse Version/);
     expect(read('README.md')).not.toMatch(/Draft proposal|1\.0-draft/);
   });
@@ -142,10 +133,10 @@ describe('the proposal is clearly not in force', () => {
     expect(issue).toMatch(/explicit consent/);
   });
 
-  test('CHANGELOG says the live text did not change and names the two-texts reason', () => {
+  test('CHANGELOG says docs/BILL.md did not change and names the two-texts reason', () => {
     const log = read('CHANGELOG.md');
-    expect(log).toMatch(/The live Bill text did not change/);
-    expect(log).toMatch(/two different texts are live/);
+    expect(log).toMatch(/docs\/BILL\.md did not change/);
+    expect(log).toMatch(/two different texts were live/);
     expect(log).toMatch(/Breaking amendment/);
     expect(log).toMatch(/does not say which text each listed signatory read/);
   });
@@ -215,7 +206,7 @@ describe('signature record is honest', () => {
   });
 
   test('the public page lists no signatures of its own', () => {
-    expect(read('app/page.tsx')).not.toMatch(/signatories\.json|crypto_signature/);
+    expect(read('components/HomePage.tsx')).not.toMatch(/signatories\.json|crypto_signature/);
   });
 });
 
