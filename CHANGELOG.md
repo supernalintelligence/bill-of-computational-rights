@@ -21,12 +21,12 @@ adapted for governance documents.
 ## [Unreleased]
 
 ### Fixed
-- The website now shows docs/BILL.md (version 0.1, 9 articles) and holds no text of its own. Before, it showed a separate 10-article text. Cognitive Liberty, Self-Determination, Privacy, Evolution and Recognition were only in that text, so the website no longer shows them. docs/BILL.md did not change.
+- The website now shows docs/BILL.md (version 0.1, 9 articles) and holds no Bill text of its own. Before, it showed a separate 10-article text. Cognitive Liberty, Self-Determination, Privacy, Evolution and Recognition were only in that text, so the website no longer shows them. docs/BILL.md did not change.
 - The Discord links opened a server that is not ours. They now open GitHub Discussions.
 
 ### Proposed
 - A proposed Breaking amendment (it removes five articles; explicit signatory consent required under CONTRIBUTING.md) is in docs/proposals/. It is not in force and has not been through the CONTRIBUTING.md process. docs/BILL.md did not change.
-- Reason: two different texts were live when it was written (the website had 10 articles, docs/BILL.md has 9). The website fix below ended that.
+- Reason: two different texts were live when it was written (the website had 10 articles, docs/BILL.md has 9). The website fix above ended that.
 - Signature record, from git: the pair and Supernal Intelligence were listed in [`234c853`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/234c853da7630dd3c1f2e1be9cfaaee101c85aa8), Clawd in [`be5eea0`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/be5eea0b87000da8ede8c516ebaadae0285b64bc), and [`642a1fc`](https://github.com/supernalintelligence/bill-of-computational-rights/commit/642a1fc6a7d334f221a669aef91b0f165b608581) later added the `e3bce1b` and `5ab218e` bindings. The site text differs between those two commits. The record does not say which text each listed signatory read. For a Breaking or Major amendment, every listed signatory must therefore be asked; Patch and Minor changes follow the CONTRIBUTING.md category rules.
 - Living document infrastructure (version tracking, signature binding)
 - Amendment process documentation

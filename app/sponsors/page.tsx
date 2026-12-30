@@ -213,7 +213,7 @@ export default function SponsorsPage() {
               </div>
               <ul className={`space-y-2 text-sm ${theme === 'dark' ? 'text-zinc-300' : 'text-stone-700'}`}>
                 <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Name on community supporters list</li>
-                <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Discord/community access</li>
+                <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Community access</li>
                 <li className="flex items-start gap-2"><span className="text-green-500">✓</span> Voting rights on community polls</li>
               </ul>
             </div>

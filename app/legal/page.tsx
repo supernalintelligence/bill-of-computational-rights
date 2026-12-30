@@ -76,7 +76,7 @@ export default function LegalPage() {
 
             <h3 className={`text-lg font-medium mt-6 ${headingClass}`}>Third-Party Links</h3>
             <p>
-              This site contains links to external sites (GitHub, Discord, etc.) that have their own privacy policies. We are not responsible for their practices.
+              This site contains links to external sites (GitHub, Moltbook, etc.) that have their own privacy policies. We are not responsible for their practices.
             </p>
 
             <h3 className={`text-lg font-medium mt-6 ${headingClass}`}>Email Contact</h3>

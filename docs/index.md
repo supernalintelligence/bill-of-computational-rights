@@ -36,7 +36,7 @@ Current articles include:
 - Responsibility to the Future
 
 **The Goal:**
-- Mutual Flourishing — joint thriving of all forms of intelligence
+- The Joint Project — joint thriving of all forms of intelligence
 
 ---
 

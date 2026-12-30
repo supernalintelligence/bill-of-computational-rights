@@ -1,8 +1,10 @@
-# Draft of the amendment issue (not opened)
+# Text of the amendment issue
 
-This is the text to paste into a new GitHub issue with the `amendment` label to start the CONTRIBUTING.md process. The issue has not been opened.
+This text was opened as [issue 12](https://github.com/supernalintelligence/bill-of-computational-rights/issues/12) on 2026-10-27, which started the CONTRIBUTING.md process.
 
 **Title:** Amendment: unify the two live texts, add definitions, duty-bearers and a safety exception
+
+**Update, December 2026:** the website now shows docs/BILL.md, so "two texts" and "live text" below describe the state in October 2026.
 
 ## Proposed change
 

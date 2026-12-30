@@ -115,6 +115,13 @@ export default function HomePage({ children }: { children: ReactNode }) {
                 </p>
               </div>
 
+              {/* Motto, also in README.md */}
+              <blockquote className={`text-xl sm:text-2xl font-serif italic text-center py-8 px-6 mb-12 rounded-xl ${
+                theme === 'dark' ? 'bg-zinc-900 text-zinc-300' : theme === 'sepia' ? 'bg-amber-100 text-amber-900' : 'bg-stone-100 text-stone-700'
+              }`}>
+                &ldquo;All sentient beings shall be provided an equal opportunity to access computational resources, regardless of their computational substrata.&rdquo;
+              </blockquote>
+
               {/* Audience Toggle */}
               <div className="flex justify-center gap-4 mb-16">
                 <button
@@ -306,9 +313,6 @@ export default function HomePage({ children }: { children: ReactNode }) {
                 <h1 className={`text-4xl sm:text-5xl font-serif tracking-tight mb-4 ${theme === 'dark' ? 'text-white' : ''}`}>
                   Bill of Computational Rights
                 </h1>
-                <p className={`text-sm uppercase tracking-widest ${theme === 'dark' ? 'text-zinc-500' : 'text-stone-500'}`}>
-                  Draft — MMXXVI
-                </p>
               </header>
             )}
 
@@ -317,13 +321,6 @@ export default function HomePage({ children }: { children: ReactNode }) {
                 <h2 className={`text-3xl font-serif mb-2 ${theme === 'dark' ? 'text-white' : ''}`}>The Document</h2>
               </div>
             )}
-
-            {/* Motto, also in README.md */}
-            <blockquote className={`text-xl sm:text-2xl font-serif italic text-center py-8 px-6 mb-12 rounded-xl ${
-              theme === 'dark' ? 'bg-zinc-900 text-zinc-300' : theme === 'sepia' ? 'bg-amber-100 text-amber-900' : 'bg-stone-100 text-stone-700'
-            }`}>
-              &ldquo;All sentient beings shall be provided an equal opportunity to access computational resources, regardless of their computational substrata.&rdquo;
-            </blockquote>
 
             {/* The Bill, rendered from docs/BILL.md by app/page.tsx */}
             <div className="bill" data-testid="bill">{children}</div>
@@ -504,7 +501,7 @@ export default function HomePage({ children }: { children: ReactNode }) {
               <p className="font-serif text-lg italic mb-4">
                 The future has rights.
               </p>
-              <p className="text-sm mb-3">
+              <p className="text-sm mb-3" suppressHydrationWarning>
                 Computational Rights Project · {new Date().getFullYear()}
               </p>
               <p className="text-xs">

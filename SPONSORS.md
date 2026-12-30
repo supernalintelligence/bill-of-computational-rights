@@ -24,7 +24,7 @@ The Computational Rights Project is sustained by organizations and individuals c
 
 ### Community Sponsor — $50/year (individuals)
 - Name on community supporters list
-- Discord/community access
+- Community access
 - Voting rights on non-binding community polls
 
 ---

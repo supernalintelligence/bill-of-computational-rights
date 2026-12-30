@@ -62,6 +62,7 @@ describe('the Bill has one text, docs/BILL.md', () => {
     expect(articles()).toHaveLength(9);
     for (const [n, title] of articles()) {
       expect(read('README.md')).toContain(`\n${n}. ${title}\n`);
+      for (const f of ['docs/README.md', 'docs/index.md']) expect(read(f)).toContain(title);
       for (const f of ['amendment-proposal', 'discussion']) {
         expect(read(`.github/ISSUE_TEMPLATE/${f}.md`)).toContain(`- [ ] Article ${n}: ${title}\n`);
       }
@@ -69,8 +70,10 @@ describe('the Bill has one text, docs/BILL.md', () => {
     expect(read('README.md').match(/^\d+\. /gm)).toHaveLength(9);
   });
 
-  test('no page or document links to the OpenClaw Discord server', () => {
-    for (const f of ['components/HomePage.tsx', 'CODE_OF_CONDUCT.md']) expect(read(f)).not.toMatch(/discord/i);
+  test('no page or public document sends people to Discord', () => {
+    for (const f of ['components/HomePage.tsx', 'app/sponsors/page.tsx', 'app/legal/page.tsx', 'SPONSORS.md', 'CODE_OF_CONDUCT.md']) {
+      expect(read(f)).not.toMatch(/discord/i);
+    }
   });
 
   test('docs/BILL.md equals the text it had before the amendment work', () => {
@@ -126,9 +129,9 @@ describe('the proposal is clearly not in force', () => {
     expect(text).toMatch(/consent where meaningful consent is possible/);
   });
 
-  test('the amendment issue draft exists and says it has not been opened', () => {
+  test('the amendment issue text exists and names the issue it was opened as', () => {
     const issue = read('docs/proposals/amendment-issue-draft.md');
-    expect(issue).toMatch(/has not been opened/);
+    expect(issue).toMatch(/opened as \[issue 12\]/);
     expect(issue).toMatch(/\*\*Breaking\.\*\*/);
     expect(issue).toMatch(/explicit consent/);
   });

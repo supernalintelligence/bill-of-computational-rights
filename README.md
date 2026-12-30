@@ -24,7 +24,7 @@ The full Bill of Rights is available at:
 8. Responsibility to the Future
 9. The Joint Project
 
-The website shows the text of [docs/BILL.md](./docs/BILL.md). To change the Bill, change that file.
+The website shows the text of [docs/BILL.md](./docs/BILL.md). To change the Bill, change that file through the amendment process in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Sign the Document
 

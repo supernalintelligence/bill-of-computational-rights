@@ -36,7 +36,7 @@ test.describe('Bill of Computational Rights Website', () => {
 
   test('signatories section displays correctly', async ({ page }) => {
     // Look for signatures section
-    const signatoriesSection = page.locator('text=Signatories').or(page.locator('text=Signatures'));
+    const signatoriesSection = page.getByRole('link', { name: 'View Signatories' });
     
     if (await signatoriesSection.count() > 0) {
       await expect(signatoriesSection).toBeVisible();

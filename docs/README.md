@@ -36,7 +36,7 @@ The current version includes:
 - **Responsibility to Transparency** — Honesty about nature and limits
 - **Responsibility to Non-Harm** — Commitment to not cause unnecessary damage
 - **Responsibility to the Future** — Weighing long-term consequences
-- **Mutual Flourishing** — The goal: joint thriving, not dominance
+- **The Joint Project** — The goal: joint thriving, not dominance
 
 ## Why This Matters
 
