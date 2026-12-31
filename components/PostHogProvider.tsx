@@ -25,6 +25,8 @@ export function PostHogProvider({ children }: Props) {
       capture_dead_clicks: false,
       capture_performance: false,
       disable_surveys: true,
+      // Skips the account's remote settings, which can turn on console log capture and chat.
+      advanced_disable_flags: true,
       loaded: () => posthog.register({ site: 'bill-of-computational-rights' }),
     });
   }, []);
