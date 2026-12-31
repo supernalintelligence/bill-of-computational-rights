@@ -50,7 +50,7 @@ export default function LegalPage() {
         {/* Privacy Policy */}
         <section className="mb-16">
           <h2 className={`text-2xl font-serif mb-4 ${headingClass}`}>Privacy Policy</h2>
-          <p className={`text-sm mb-2 ${mutedClass}`}>Last updated: October 27, 2026</p>
+          <p className={`text-sm mb-2 ${mutedClass}`}>Last updated: December 30, 2026</p>
           
           <div className={`space-y-4 ${mutedClass}`}>
             <p>
