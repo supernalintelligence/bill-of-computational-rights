@@ -244,11 +244,11 @@ describe('privacy page matches what loads', () => {
   test('PostHog is described as optional only if the code makes it optional', () => {
     const optional = /if \(!process\.env\.NEXT_PUBLIC_POSTHOG_API_KEY\) return/.test(provider);
     expect(optional).toBe(true);
-    for (const flag of ['autocapture: false', 'disable_session_recording: true', 'enable_heatmaps: false', 'capture_pageleave: false', 'capture_exceptions: false', 'capture_dead_clicks: false', 'capture_performance: false', 'disable_surveys: true']) {
+    for (const flag of ['autocapture: false', 'disable_session_recording: true', 'enable_heatmaps: false', 'capture_pageleave: false', 'capture_exceptions: false', 'capture_dead_clicks: false', 'capture_performance: false', 'disable_surveys: true', 'advanced_disable_flags: true']) {
       expect(provider).toContain(flag);
     }
     expect(legal).toMatch(/turn off autocapture of clicks and form input, session recording, heatmaps, page-leave events, dead-click capture, performance capture, exception capture and surveys/);
-    expect(legal).toMatch(/PostHog still makes its remote configuration request when a key is set/);
+    expect(legal).toMatch(/does not load the PostHog account&apos;s remote settings, so they cannot turn on anything else, such as recording browser console messages/);
     expect(legal).toMatch(/host set at deployment/);
     expect(provider).not.toContain('ip: false');
     expect(provider).toContain('$geoip_disable: true');

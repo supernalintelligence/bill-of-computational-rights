@@ -50,7 +50,7 @@ export default function LegalPage() {
         {/* Privacy Policy */}
         <section className="mb-16">
           <h2 className={`text-2xl font-serif mb-4 ${headingClass}`}>Privacy Policy</h2>
-          <p className={`text-sm mb-2 ${mutedClass}`}>Last updated: October 27, 2026</p>
+          <p className={`text-sm mb-2 ${mutedClass}`}>Last updated: December 30, 2026</p>
           
           <div className={`space-y-4 ${mutedClass}`}>
             <p>
@@ -65,7 +65,7 @@ export default function LegalPage() {
               <strong className={headingClass}>Vercel Analytics.</strong> This site loads Vercel Analytics to count page views and record the page, referrer, country, browser and device type. It sets no cookies and does not follow you across sites.
             </p>
             <p>
-              <strong className={headingClass}>PostHog.</strong> When the site is deployed with a PostHog key (without a key PostHog makes no network calls), PostHog records page views and sends them to the PostHog host set at deployment (https://us.i.posthog.com by default). The site&apos;s PostHog settings turn off autocapture of clicks and form input, session recording, heatmaps, page-leave events, dead-click capture, performance capture, exception capture and surveys. PostHog still makes its remote configuration request when a key is set. The site asks PostHog not to derive your location. PostHog receives the IP address of your request and stores it unless the PostHog project is set to discard client IP data. That is a project setting the maintainers control. PostHog stores an anonymous identifier in your browser (in local storage and a cookie) so repeat visits can be counted.
+              <strong className={headingClass}>PostHog.</strong> When the site is deployed with a PostHog key (without a key PostHog makes no network calls), PostHog records page views and sends them to the PostHog host set at deployment (https://us.i.posthog.com by default). The site&apos;s PostHog settings turn off autocapture of clicks and form input, session recording, heatmaps, page-leave events, dead-click capture, performance capture, exception capture and surveys. The site does not load the PostHog account&apos;s remote settings, so they cannot turn on anything else, such as recording browser console messages. The site asks PostHog not to derive your location. PostHog receives the IP address of your request and stores it unless the PostHog project is set to discard client IP data. That is a project setting the maintainers control. PostHog stores an anonymous identifier in your browser (in local storage and a cookie) so repeat visits can be counted.
             </p>
             <p>
               <strong className={headingClass}>Your browser.</strong> The site saves your theme, view and audience choices in your browser&apos;s local storage. They are not sent to us.
